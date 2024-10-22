@@ -1,0 +1,140 @@
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-image : url('https://t3.ftcdn.net/jpg/01/74/93/48/360_F_174934896_r6BMeZYqgpTJlwtT66D9BnDtDoVfKFr1.jpg');
+    background-repeat: no-repeat;
+    background-size: 1530px;
+    border: 2px solid;
+}
+
+.game-container {
+    text-align: center;
+    padding: 20px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+  }
+
+
+  #word-display {
+    font-size: 24px;
+    letter-spacing: 10px;
+    margin: 20px 0;
+  }
+  
+  #guess-input {
+    font-size: 18px;
+    padding: 5px;
+    margin-right: 10px;
+  }
+  
+  #message {
+    color: red;
+    margin-top: 10px;
+  }
+  
+  #hangman-drawing {
+    position: relative;
+    height: 250px;
+    width: 150px;
+    margin: 20px auto;
+  }
+  
+  .part {
+    display: none;
+    position: absolute;
+  }
+  
+  #base {
+    width: 100px;
+    height: 10px;
+    background-color: black;
+    bottom: 0;
+    left: 25px;
+  }
+  
+  #pole {
+    width: 10px;
+    height: 200px;
+    background-color: black;
+    bottom: 10px;
+    left: 50px;
+  }
+  
+  #beam {
+    width: 75px;
+    height: 10px;
+    background-color: black;
+    top: 30px;
+    left: 50px;
+  }
+  
+  #rope {
+    width: 5px;
+    height: 30px;
+    background-color: black;
+    top: 30px;
+    left: 115px;
+  }
+  
+  #head {
+    width: 30px;
+    height: 30px;
+    border: 5px solid black;
+    border-radius: 50%;
+    top: 60px;
+    left: 98px;
+  }
+  
+  #body {
+    width: 5px;
+    height: 50px;
+    background-color: black;
+    top: 100px;
+    left: 115px;
+  }
+  
+  #left-arm, #right-arm {
+    width: 40px;
+    height: 5px;
+    background-color: black;
+    top: 110px;
+  }
+  
+  #left-arm {
+    left: 80px;
+    transform: rotate(-30deg);
+  }
+  
+  #right-arm {
+    left: 115px;
+    transform: rotate(30deg);
+  }
+  
+  #left-leg, #right-leg {
+    width: 40px;
+    height: 5px;
+    background-color: black;
+    top: 150px;
+  }
+  
+  #left-leg {
+    left: 80px;
+    transform: rotate(-30deg);
+  }
+  
+  #right-leg {
+    left: 115px;
+    transform: rotate(30deg);
+  }
+  
+  #left-foot, #right-foot {
+    width: 20px;
+    height: 5px;
+    background-color: black;
+    top: 200px;
+  }
+ 
