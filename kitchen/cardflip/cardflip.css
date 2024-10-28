@@ -37,5 +37,53 @@ body{
 
 
 
+p{
+    color: bisque;
+    text-decoration: underline;
+}
+
+.front-face{
+    border-radius: 5px;
+}
+
+.memory-game{
+    margin-top: -3px;
+    margin:auto;
+    width:1200px;
+    height:700px;
+    border: 2px solid rgb(150, 60, 60);
+    background-image: url("../../Resources/gallery/cardflip-background3.jpeg");
+    padding: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    perspective: 1000px;
+}
+
+
+.memory-card{
+    width:25%;
+    height:33.333%;
+    align-items: center;
+    position: relative;
+    margin-bottom: 5px;
+    margin-left: 67px;
+    transform: scale(1);
+    transform-style: preserve-3d;
+}
+
+.memory-card:active{
+    transform: scale(.90);
+    transition:transform .2s;
+}
+
+.front-face,
+.back-face{
+    position: absolute;
+
+}
+
+
+
 
 
