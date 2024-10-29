@@ -1,16 +1,45 @@
 *{
     margin: 0;
     padding: 0;
-    font-family: monospace;
     box-sizing: border-box;
+}
+
+h1{
+    font-size: 3em;
+    letter-spacing: 0.2em;
+    color: rgb(150, 60, 60);
+    margin-top: 10px;
+    font-family: "Lacquer", system-ui;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.score{
+    font-size: 1em;
+    letter-spacing: 0.2em;
+    color: rgb(150, 60, 60);
+    margin-top: 10px;
+    font-family: "Lacquer", system-ui;
+    font-weight: 400;
+    font-style: normal;
+    justify-items: right;
+    margin-bottom: 10px;
 }
 
 body{
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     min-height: 100hv;
-    background: black;
+    background:black;
+}
+
+
+
+p{
+    color: bisque;
+    text-decoration: underline;
 }
 
 .front-face{
@@ -18,65 +47,43 @@ body{
 }
 
 .memory-game{
+    margin-top: -3px;
+    margin:auto;
     width:1200px;
     height:700px;
     border: 2px solid rgb(150, 60, 60);
-    background:rgb(159, 133, 116);
+    background-image: url("../../Resources/gallery/cardflip-background3.jpeg");
     padding: 30px;
-    text-align: center;
     display: flex;
     flex-wrap: wrap;
-    position: absolute;
+    align-items: center;
+    perspective: 1000px;
 }
+
 
 .memory-card{
-    margin: 5px;
+    width:25%;
+    height:33.333%;
+    align-items: center;
+    position: relative;
+    margin-bottom: 5px;
+    margin-left: 67px;
+    transform: scale(1);
+    transform-style: preserve-3d;
+}
+
+.memory-card:active{
+    transform: scale(.90);
+    transition:transform .2s;
+}
+
+.front-face,
+.back-face{
+    position: absolute;
+
 }
 
 
-
-h2{
-    font-size: 3em;
-    letter-spacing: 0.2em;
-    color: bisque;
-    text-decoration: underline;
-}
-
-.reset{
-    padding: 15px 20px;
-    color: rgb(87, 57, 39);
-    background: rgb(241, 217, 170);
-    border-radius: 5px;
-    border:none;
-    font-size: 1.5em;
-    letter-spacing:0.1em;
-    cursor:pointer;
-    font-weight: 500;
-    margin-bottom: 30px;
-}
-
-.reset:focus{
-    background: rgb(198, 187, 166);
-}
-
-
-.game{
-    width:1300px;
-    height:500px;
-    display:flex;
-    gap: 10px;
-    transform-style:preserve-3d;
-    perspective:500px;
-}
-
-.cards{
-    width:300px;
-    height: 200px;
-    margin: 20 20 20 20;
-    display:flex;
-    background-image: url("../../Resources/gallery/card-verso.png");
-    justify-items: center;
-}
 
 
 
