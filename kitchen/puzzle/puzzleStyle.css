@@ -1,0 +1,81 @@
+body {
+    background-image: url(../../resources/gallery/Kitchen_background.jpeg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background-size: cover;
+    font-family: 'MaryKate', sans-serif;
+}
+
+
+h1 {
+    position: absolute;
+    top: 10px;
+
+    font-size: 5em;
+    letter-spacing: 0.2em;
+    color: rgb(16, 15, 15);
+}
+
+button{
+    font-size: 20px;
+    height: 50px;
+    width: 50px;
+    background-color: rgb(232, 195, 64);
+    border-radius: 100%;
+}
+
+.buttons{
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+
+a{
+    text-decoration: none;
+    color: black;
+    cursor: pointer;
+    font-size: 2em;
+}
+
+a:visited{
+    text-decoration: none;
+    color: black;
+}
+
+a:hover{
+    color: red;
+}
+
+
+#canvas {
+    border: 1px solid black;
+}
+
+#center {
+    text-align: center;
+}
+
+.image-container {
+    position: relative;
+    width: 900px;
+    height: 550px;
+    display: flex;
+    justify-content: center;
+    background-color: #a76e6e; /* Optional background */
+    overflow: hidden;
+}
+
+.image-container img {
+    max-width: 100%; /* Ensures the image doesn't exceed the box width */
+    max-height: auto; /* Ensures the image doesn't exceed the box height */ 
+    object-fit: cover;
+}
+.image-container .overlay {
+    position: absolute; 
+    width: 100%; 
+    height: 100%; 
+    background-color: rgba(222, 77, 40, 0.2); 
+}
+
