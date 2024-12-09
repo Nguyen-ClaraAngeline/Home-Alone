@@ -20,10 +20,15 @@
             /* Background random à changer */
             overflow: hidden;
         }
-/*Blur ne marche pas ahhh*/
-        .blur{
+        /*Blur ne marche pas ahhh*/
+        .blur {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             backdrop-filter: blur(10px);
-            
+            z-index: -1;
         }
 
         .page {
@@ -32,13 +37,14 @@
             width: 100vw; 
             justify-content: center;
             align-items: center;
+            
         }
         .page.active {
             display: flex;
         }
         .rectangle {
-            width: 400px;
-            height: 170px;
+            width: 30%;
+            height: 30%;
             background-color: rgba(0, 0, 0, 0.0);
             cursor: pointer;
             display: flex;
@@ -47,21 +53,22 @@
             color: white;
             font-size: 18px;
             position: absolute;
-            top: 70%;
+            top: 65%;
             right: 25%;
         }
         .square {
             width: 80%;
-            height: 150px;
+            height: 15%;
             background-color: rgba(63, 62, 62, 0.5);
             color: white;
+            padding: 3%;
             display: flex;
             justify-content: center;
             align-items: center;
             font-size: 16px;
             cursor: pointer;
             position: absolute;
-            bottom: 20px; 
+            bottom: 2%; 
             left: 50%; 
             transform: translateX(-50%);
         }
@@ -73,6 +80,7 @@
             justify-content: center;
             height: 100vh;
             background-position: center;
+            z-index: 2;
         }
         button {
             position: fixed;
@@ -111,6 +119,7 @@
 
     <!-- Page 2 -->
     <div id="page2" class="page">
+        <div class="blur"></div>
         <div class="image-container">
             <img src="https://www.creativefabrica.com/wp-content/uploads/2022/09/08/Halloween-Icon-Bloody-Knife-With-Line-Graphics-38023276-2-580x386.png" alt="couteau">
         <!-- autre photo random à changer -->
