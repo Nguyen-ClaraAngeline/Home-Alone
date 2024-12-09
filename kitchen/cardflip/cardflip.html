@@ -5,35 +5,36 @@
 
     <title>cardGame</title>
 
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="cardflip.css" />
 
     <style>
-      @import url("https://fonts.googleapis.com/css2?family=Lacquer&display=swap");
+      @import url("https://fonts.cdnfonts.com/css/marykate");
     </style>
-
-    <script src = "script.js"></script>
   </head>
-  <body>
-
-
-
+   <body style="background-image: url(../../Resources/gallery/Card_Game_Background.jpeg);">
     <h1>Parallel Universe</h1>
 
-    <div class="score"><h2>HINT: ?? </h2></div> 
+    <div class="buttons">
+      <button>
+        <a href="../../kitchen/kitchen.html" id="button-link">X</a>
+      </button>
+      <button><a href="https://www.youtube.com/" id="button-link">?</a></button>
+    </div>
+
+    <div class="score"><h2>HINT:??</h2></div>
     <!--  replace num by {{userScore}} -->
 
     <section class="memory-game">
-      <div class="memory-card" ; onclick="flipCard()">
-        <img 
+      <div class="memory-card" data-framework="image1">
+        <img
           alt="image1"
           class="front-face"
           src="../../Resources/gallery/cardflip-background.png"
-          
         />
         <img class="back-face" src="../../Resources/gallery/card-verso.png" />
       </div>
 
-      <div class="memory-card">
+      <div class="memory-card" data-framework="image1">
         <img
           class="front-face"
           src="../../Resources/gallery/cardflip-background.png"
@@ -42,7 +43,7 @@
         <img class="back-face" src="../../Resources/gallery/card-verso.png" />
       </div>
 
-      <div class="memory-card">
+      <div class="memory-card" data-framework="image2">
         <img
           class="front-face"
           src="../../Resources/gallery/cardflip-background.png"
@@ -51,7 +52,7 @@
         <img class="back-face" src="../../Resources/gallery/card-verso.png" />
       </div>
 
-      <div class="memory-card">
+      <div class="memory-card" data-framework="image2">
         <img
           class="front-face"
           src="../../Resources/gallery/cardflip-background.png"
@@ -60,7 +61,7 @@
         <img class="back-face" src="../../Resources/gallery/card-verso.png" />
       </div>
 
-      <div class="memory-card">
+      <div class="memory-card" data-framework="image3">
         <img
           class="front-face"
           src="../../Resources/gallery/cardflip-background.png"
@@ -69,7 +70,7 @@
         <img class="back-face" src="../../Resources/gallery/card-verso.png" />
       </div>
 
-      <div class="memory-card">
+      <div class="memory-card" data-framework="image3">
         <img
           class="front-face"
           src="../../Resources/gallery/cardflip-background.png"
@@ -78,7 +79,7 @@
         <img class="back-face" src="../../Resources/gallery/card-verso.png" />
       </div>
 
-      <div class="memory-card">
+      <div class="memory-card" data-framework="image4">
         <img
           class="front-face"
           src="../../Resources/gallery/cardflip-background.png"
@@ -87,7 +88,7 @@
         <img class="back-face" src="../../Resources/gallery/card-verso.png" />
       </div>
 
-      <div class="memory-card">
+      <div class="memory-card" data-framework="image4">
         <img
           class="front-face"
           src="../../Resources/gallery/cardflip-background.png"
@@ -96,7 +97,7 @@
         <img class="back-face" src="../../Resources/gallery/card-verso.png" />
       </div>
 
-      <div class="memory-card">
+      <div class="memory-card" data-framework="image5">
         <img
           class="front-face"
           src="../../Resources/gallery/cardflip-background.png"
@@ -106,4 +107,5 @@
       </div>
     </section>
   </body>
+  <script src="script.js"></script>
 </html>
