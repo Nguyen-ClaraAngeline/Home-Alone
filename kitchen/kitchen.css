@@ -12,26 +12,23 @@ body {
 .bg {
     height: 100vh;
     width: 100%;
-
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
     background-image: url("./temporary_images_kitchen/Kitchen_Background_Présent.png");
 }
 
-.puzzle-wrapper {
+.wrapper {
     position: relative;
     height: 100%;
     width: 100%;
 }
 
-/* Style for the puzzle container */
 .puzzle-container {
     position: fixed;
     bottom: 2%;
     left: 35%;
     z-index: 1000;
-    /* Ensure it's above other elements */
 }
 
 #puzzle-pieces {
