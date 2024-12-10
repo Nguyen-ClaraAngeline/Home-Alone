@@ -9,6 +9,10 @@
 
 body{
    background-image: url("../../Resources/gallery/Card_Game_Background.jpeg");
+   background-repeat: no-repeat;
+   background-position: center;
+   background-size: cover;
+   background-attachment: fixed;
 }
 
 h1{
@@ -124,6 +128,27 @@ p{
 .front-face{
     transform: rotateY(180deg);
 }
+
+.winningMessage{
+    position: absolute;
+    display: inline-block;
+    height: 200px;
+    width: 550px;
+    background-color: black;
+    opacity: 50%;
+   
+    
+}
+
+.winningMessage h2{
+    opacity: 100%;
+    color: aliceblue;
+    font-size: 50px;text-align: center;
+}
+
+
+
+
 
 
 
