@@ -4,6 +4,8 @@
 
 const http = require("http");
 const url = require("url");
+const fs = require("fs");
+const path = require("path");
 let mon_serveur;
 let port;
 
@@ -20,43 +22,78 @@ const req_erreur = require("./req_erreur.js");
 // FONCTION DE CALLBACK APPELLEE POUR CHAQUE REQUETE
 
 const traite_requete = function (req, res) {
+  let requete;
+  let pathname;
+  let query;
 
-	let requete;
-	let pathname;
-	let query;
+  console.log("URL reçue : " + req.url);
+  requete = url.parse(req.url, true);
+  pathname = requete.pathname;
+  query = requete.query;
 
-	console.log("URL reçue : " + req.url);
-	requete = url.parse(req.url, true);
-	pathname = requete.pathname;
-	query = requete.query;
+  // ROUTEUR
 
-	// ROUTEUR
+  try {
+    switch (pathname) {
+      case "/":
+      case "/req_commencer":
+        req_commencer(req, res, query);
+        break;
+      case "/req_afficher_formulaire_inscription":
+        req_afficher_formulaire_inscription(req, res, query);
+        break;
+      case "/req_inscrire":
+        req_inscrire(req, res, query);
+        break;
+      case "/req_identifier":
+        req_identifier(req, res, query);
+        break;
+      default:
+        const staticDir = __dirname;
 
-	try {
-		switch (pathname) {
-			case '/':
-			case '/req_commencer':
-				req_commencer(req, res, query);
-				break;
-			case '/req_afficher_formulaire_inscription':
-				req_afficher_formulaire_inscription(req, res, query);
-				break;
-			case '/req_inscrire':
-				req_inscrire(req, res, query);
-				break;
-			case '/req_identifier':
-				req_identifier(req, res, query);
-				break;
-			default:
-				req_statique(req, res, query);
-				break;
-		}
-	} catch (e) {
-		console.log('Erreur : ' + e.stack);
-		console.log('Erreur : ' + e.message);
-		// console.trace();
-		req_erreur(req, res, query);
-	}
+        const filePath = path.join(
+          staticDir,
+          pathname === "/" ? "home/home.html" : pathname
+        );
+
+        const extname = path.extname(filePath);
+
+        let contentType = "text/html";
+        switch (extname) {
+          case ".js":
+            contentType = "application/javascript";
+            break;
+          case ".css":
+            contentType = "text/css";
+            break;
+          case ".html":
+          default:
+            contentType = "text/html";
+        }
+
+        // read the file
+        fs.readFile(filePath, (err, content) => {
+          if (err) {
+            if (err.code === "ENOENT") {
+              res.writeHead(404, { "Content-Type": "text/html" });
+              res.end("<h1>404 Not Found</h1>");
+            } else {
+              res.writeHead(500, { "Content-Type": "text/html" });
+              res.end("<h1>500 Server Error</h1>");
+            }
+          } else {
+            res.writeHead(200, { "Content-Type": contentType });
+            res.end(content, "utf-8");
+          }
+        });
+        break;
+    }
+  } catch (e) {
+    console.log("Erreur : " + e.stack);
+    console.log("Erreur : " + e.message);
+    // console.trace();
+    req_erreur(req, res, query);
+  }
 };
 
 // CREATION ET LANCEMENT DU SERVEUR
