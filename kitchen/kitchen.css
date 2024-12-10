@@ -1,0 +1,67 @@
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+}
+
+.bg {
+    height: 100vh;
+    width: 100%;
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-image: url("./temporary_images_kitchen/Kitchen_Background_Présent.png");
+}
+
+.puzzle-wrapper {
+    position: relative;
+    height: 100%;
+    width: 100%;
+}
+
+/* Style for the puzzle container */
+.puzzle-container {
+    position: fixed;
+    bottom: 2%;
+    left: 35%;
+    z-index: 1000;
+    /* Ensure it's above other elements */
+}
+
+#puzzle-pieces {
+    width: 240px;
+    height: auto;
+    transition: filter 0.1s ease, transform 0.1s ease;
+    cursor: pointer;
+}
+
+/* Highlight effect on hover */
+#puzzle-pieces:hover {
+    filter: drop-shadow(0 0 5px #ff9900);
+    /* Glow effect around the non-transparent parts */
+    transform: scale(1.05);
+}
+
+.cardgame-container {
+    position: fixed;
+    bottom: 31%;
+    right: 26.3%;
+    z-index: 1000;
+}
+#cardgame {
+    width: 200px;
+    height: auto;
+    transition: filter 0.1s ease, transform 0.1s ease;
+    cursor: pointer;
+}
+#cardgame:hover{
+    filter: drop-shadow(0 0 5px #ff9900);
+    transform: scale(1.05);
+    
+}
