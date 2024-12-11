@@ -15,8 +15,9 @@ body {
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
-    background-image: url("./temporary_images_kitchen/Kitchen_Background_Présent.png");
+    background-image: url("../resources/gallery/temporary_kitchen_background.png");
 }
+/* Tjr un problème sur la taille de l'image*/
 
 .wrapper {
     position: relative;
