@@ -43,3 +43,50 @@ body {
 
     
 }
+
+/*les boutons flèche */
+.arrow-button {
+    position: fixed;
+    top: 50%;
+    width: 35px; 
+    height: 25px; 
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+/* Flèche vers la droite */
+.right-button {
+    right: 30px;
+}
+
+.right-button::before, .right-button::after {
+    content: '';
+    position: absolute;
+}
+
+.right-button::before {
+    /* Triangle pour la pointe de la flèche droite */
+    width: 0;
+    height: 0;
+    border-top: 35px solid transparent; 
+    border-bottom: 35px solid transparent; 
+    border-left: 35px solid rgb(115, 18, 128); 
+    right: 10px;
+    top: -21px; 
+}
+
+.right-button::after {
+    width: 55px; 
+    height: 30px;
+    background-color: rgb(115, 18, 128);
+    right: 25px;
+    top: -2px;
+}
+
+.right-button:hover::before {
+    border-left-color: rgb(147, 21, 163);
+}
+
+.right-button:hover::after {
+    background-color: rgb(147, 21, 163);
+}
