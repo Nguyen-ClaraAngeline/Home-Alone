@@ -19,7 +19,7 @@ body {
     background-repeat: no-repeat; 
 }
 /* Tjr un problème sur la taille de l'image*/
-
+/*
 .wrapper {
     position: fixed;
     height: 100%;
@@ -44,4 +44,50 @@ body {
 #labyrith:hover {
     filter: drop-shadow(0 0 5px #ff9900);
     transform: scale(1.05);
+}*/
+
+/*les boutons flèche */
+.arrow-button {
+    position: fixed;
+    top: 50%;
+    width: 35px; 
+    height: 25px; 
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+/* Flèche vers la gauche */
+.left-button {
+    left: 30px;
+}
+
+.left-button::before, .left-button::after {
+    content: '';
+    position: absolute;
+}
+
+.left-button::before {
+    width: 0;
+    height: 0;
+    border-top: 35px solid transparent; 
+    border-bottom: 35px solid transparent; 
+    border-right: 35px solid rgb(115, 18, 128); 
+    left: 10px;
+    top: -21px;
+}
+
+.left-button::after {
+    width: 55px; 
+    height: 30px;
+    background-color: rgb(115, 18, 128);
+    left: 25px;
+    top: -2px;
+}
+
+.left-button:hover::before {
+    border-right-color: rgb(147, 21, 163);
+}
+
+.left-button:hover::after {
+    background-color: rgb(147, 21, 163);
 }
