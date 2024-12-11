@@ -19,7 +19,7 @@ body {
     background-repeat: no-repeat; 
 }
 /* Tjr un problème sur la taille de l'image*/
-/*
+
 .wrapper {
     position: fixed;
     height: 100%;
@@ -28,8 +28,8 @@ body {
 
 .puzzle-container {
     position: fixed;
-    bottom: -10%;
-    left: 0%;
+    bottom: -2%;
+    left: 11.5%;
     z-index: 1000;
 }
 
@@ -44,7 +44,7 @@ body {
 #labyrith:hover {
     filter: drop-shadow(0 0 5px #ff9900);
     transform: scale(1.05);
-}*/
+}
 
 /*les boutons flèche */
 .arrow-button {
