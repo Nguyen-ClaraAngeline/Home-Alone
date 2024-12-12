@@ -14,12 +14,24 @@
   </head>
    <body style="background-image: url(../../Resources/gallery/Card_Game_Background.jpeg);">
     <h1>Parallel Universe</h1>
-
+    <!-- Buttonsss-->
     <div class="buttons">
       <button>
         <a href="../../kitchen/kitchen.html" id="button-link">X</a>
       </button>
-      <button><a href="https://www.youtube.com/" id="button-link">?</a></button>
+      <button class="info-button" onclick="showPopup()">?</a></button>
+      <div class="popup-container" id="popupContainer">
+        <div class="popup">
+          <h2>Gameplay Tutorial</h2>
+          <img src="https://www.bakerross.co.uk/craft-ideas/wp-content/uploads/2022/06/K485.jpg" alt="Tutorial" />
+          <div class="popup-text">
+            Match the images by using <span>Click</span> to make pairs
+          </div>
+          <div class="popup-footer">
+            <button onclick="hidePopup()">Got it</button>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="score"><h2>HINT:??</h2></div>
@@ -114,4 +126,13 @@
     </span>
   </body>
   <script src="script.js"></script>
+  <script>
+    function showPopup() {
+      document.getElementById('popupContainer').style.display = 'flex';
+    }
+
+    function hidePopup() {
+      document.getElementById('popupContainer').style.display = 'none';
+    }
+  </script>
 </html>
