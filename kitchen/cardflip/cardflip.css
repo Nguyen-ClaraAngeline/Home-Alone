@@ -146,8 +146,8 @@ p{
     font-size: 50px;text-align: center;
 }
 
-/* Pop up info page*/
-.popup-container {
+ /* Pop up info page*/
+ .popup-container {
     display: none;
     position: fixed;
     top: 0;
@@ -162,6 +162,7 @@ p{
   
   .popup {
     width: 500px;
+    height: 500px;
     background: #2e2a24;
     border: 2px solid #68396d;
     border-radius: 10px;
@@ -182,10 +183,11 @@ p{
   }
   
   .popup img {
-    max-width: 50%;
-    position: center;
-    border-radius: 5px;
+    max-width: 70%;
+    max-height: 70%; 
+    object-fit: contain; 
     margin: 0 auto;
+    border-radius: 5px;
   }
   
   .popup-text {
@@ -229,9 +231,6 @@ p{
   }
   
   .popup-footer button:hover {
-    background-color: #a64c97;
+    background-color: #a34a94;
   }
-
-
-
 
