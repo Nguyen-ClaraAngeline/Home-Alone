@@ -17,8 +17,19 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    position: relative;
     min-height: 100vh;
     background-color: #000000;
+}
+
+.content {
+    flex: 1; /* Allow content to expand and push the button to the bottom */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center; 
+    text-align: center; 
+    padding-top: 25vh;
 }
 
 .phrase {
@@ -55,20 +66,41 @@ body {
 }
 
 #validate {
-    margin: 10px;
-    bottom: 5%;
-    font-size: 1.2em;
-    padding: 10px 20px;
+    position: absolute;
+    bottom: 20px; 
+    left: 50%;
+    transform: translateX(-50%); /* Adjust centering */
+    font-size: 1.5em;
+    padding: 15px 30px;
     background-color: rgba(0, 0, 0, 0.0);
     color: #f800fc;
     border: none;
     cursor: pointer;
-   
+    display: inline-block;
 }
 
 #validate:hover {
-    background-color: #752424;
-    color: #6b00a1;
+}
+
+#validate::before {
+    content: ''; /* Creates the arrow */
+    position: absolute;
+    left: -20px; /* Place the arrow near the button */
+    top: 50%;
+    transform: translateY(-50%);
+    border-width: 10px;
+    border-style: solid;
+    border-color: transparent transparent transparent transparent; /* Default: invisible */
+    transition: border-color 0.3s;
+}
+
+#validate:hover::before {
+    border-color: transparent transparent transparent #f800fc; /* Arrow visible */
+}
+
+body::after {
+    content: '';
+    flex-grow: 1; /* Pushes the button to the bottom */
 }
 
 #result {
