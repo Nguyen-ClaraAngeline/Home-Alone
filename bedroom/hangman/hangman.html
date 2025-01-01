@@ -3,65 +3,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hangman Game</title>
   <link rel="stylesheet" href="hangman.css">
-  <style>
-    /* Style for the cross button */
-    .close-button {
-      position: fixed;
-      top: 10px;
-      right: 20px;
-      width: 50px;  
-      height: 50px; 
-      font-size: 200%;
-      font-weight: 500;  
-      color: black;
-      background-color:orangered;
-      border: 2px solid orangered;
-      border-radius: 50%; 
-      cursor: pointer;
-      outline: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color 0.3s, color 0.3s;
-    }
-    .close-button:hover {
-      background-color: #ff0000;
-      color: #fff;
-      border-color: #ff0000;
-    }
-
-
-    /* Style for the info button */
-    .info-button{
-      position: fixed;
-      top: 10px;
-      right: 80px;
-      width: 50px;  
-      height: 50px;
-      font-size: 200%;
-      font-weight: 700; 
-      color: black;
-      background-color:orangered;
-      border: 2px solid orangered;
-      border-radius: 50%; 
-      cursor: pointer;
-      outline: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color 0.3s, color 0.3s;
-
-    }
-    .info-button:hover {
-      background-color: #ff0000;
-      color: #fff;
-      border-color: #ff0000;
-    }
-  </style>
 </head>
   <body>
-  <a href="expage.html"><button class="close-button" onclick="goBack()">✖</button></a>
-  <a href="infopage.html"><button class="info-button" onclick="showInfo()">?</button></a>
+<!-- Header Button -->
+<div class="buttons">
+  <button class="info-button" onclick="document.getElementById('popupContainer').style.display='flex'">?</button>
+
+  <div class="popup-container" id="popupContainer">
+      <div class="popup">
+          <h2>Gameplay Tutorial</h2>
+          <img src="https://media.istockphoto.com/id/1196954772/vector/simple-illustration-of-hangman-game.jpg?s=612x612&w=0&k=20&c=Z_Sxdqu4i100u0qeSsVdX_M--VoXgPISK83gBJCf3LM=" alt="Tutorial" />
+          <div class="popup-text">
+              <span>Input</span> individual letters and tap <span>Enter</span> to find the hidden word
+          </div>
+          <div class="popup-footer">
+              <button onclick="document.getElementById('popupContainer').style.display='none'">Got it</button>
+          </div>
+      </div>
+  </div>
+  <button class="close-button" onclick="window.location.href='../bedroom.html'">✖</button>
+</div>
   
   <div class="game-container">
     <h1>Hangman Game</h1>
@@ -88,12 +49,6 @@
         </div>
 
   <script src="hangman.js">
-
-  // Function to show info or perform any other action
-  function showInfo() {
-      alert("This is some information about the page.");
-  }
-
   </script> 
 </body>
 </html>

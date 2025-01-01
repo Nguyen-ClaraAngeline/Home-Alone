@@ -1,6 +1,14 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 body {
     background-image: url(../../resources/gallery/Kitchen_background.jpeg);
     display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
     align-items: center;
     justify-content: center;
     height: 100vh;
@@ -18,7 +26,7 @@ h1 {
     color: rgb(16, 15, 15);
 }
 
-button{
+button {
     font-size: 20px;
     height: 50px;
     width: 50px;
@@ -26,11 +34,14 @@ button{
     border-radius: 100%;
 }
 
-.buttons{
+.buttons {
     position: absolute;
     top: 20px;
     right: 20px;
+    display: flex;
+    gap: 10px; /* Adds space between buttons */
 }
+
 
 a{
     text-decoration: none;
@@ -59,11 +70,13 @@ a:hover{
 
 .image-container {
     position: relative;
-    width: 900px;
-    height: 550px;
+    width: 700px;
+    height: 500px;
+    margin-top: 50px;
     display: flex;
     justify-content: center;
     background-color: #a76e6e; /* Optional background */
+    border: 2px solid #000;/* Optional border */
     overflow: hidden;
 }
 
@@ -79,3 +92,90 @@ a:hover{
     background-color: rgba(222, 77, 40, 0.2); 
 }
 
+ /* Pop up info page*/
+ .popup-container {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.popup {
+  width: 500px;
+  height: 500px;
+  background: #2e2a24;
+  border: 2px solid #68396d;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  position: relative;
+  align-items: center;
+  text-align: center;
+  font-family: Arial, sans-serif; 
+}
+
+.popup h2 {
+  text-align: center;
+  font-family: Arial, sans-serif; 
+  margin: 0 0 20px;
+  font-size: 20px;
+  color: #c3a5cd;
+}
+
+.popup img {
+  max-width: 80%;
+  max-height: 80%; 
+  object-fit: contain; 
+  margin: 0 auto;
+  border-radius: 5px;
+}
+
+.popup-text {
+  margin: 20px 0;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  color: rgb(243, 227, 242);
+}
+
+.popup-text span {
+  background-color: #aa85aa;
+  color: #e8d8e0;
+  padding: 5px 10px;
+  border-radius: 5px;
+  margin: 0 5px;
+  font-weight: bold;
+  font-family: Arial, sans-serif; 
+}
+
+.popup-footer {
+  display: flex;
+  justify-content: center; 
+  margin-top: 20px;
+}
+
+.popup-footer button {
+  width: 20%; 
+  height: 40px;
+  font-size: 16px;
+  color: #fff;
+  background-color: #69326e;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  display: flex;
+  justify-content: center; 
+  align-items: center; 
+}
+
+.popup-footer button:hover {
+  background-color: #a34a94;
+}
