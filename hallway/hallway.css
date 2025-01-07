@@ -1,14 +1,14 @@
 
 .background {
-    background-image: url("../resources/gallery/temporary_image_hallway.png");
+    background-image: url("../resources/gallery/Hallway_Background_Present.png");
 }
 
 .laby-container{
-    width: calc(min(1px, 60vw / 1920, 100vh / 1080) * 405); /* Set width based on the formula */
-    height: calc(min(1px, 60vw / 1920, 100vh / 1080) * auto); /* Adjust height */
+    width: calc(min(1px, 50vw / 1920, 100vh / 1080) * 405); /* Set width based on the formula */
+    height: calc(min(1px, 50vw / 1920, 100vh / 1080) * auto); /* Adjust height */
     position: absolute; 
-    bottom: 2.7%;
-    left: 11%;
+    bottom: 5%;
+    left: 12.3%;
     transition: filter 0.1s ease, transform 0.1s ease;
     cursor: pointer;
 }
