@@ -1,0 +1,16 @@
+{
+  "name": "home-alone",
+  "version": "1.0.0",
+  "description": "![Schéma de navigation](./schema_nav_demo_pi.png)",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "nunjucks": "^3.2.4"
+  },
+  "devDependencies": {}
+}
