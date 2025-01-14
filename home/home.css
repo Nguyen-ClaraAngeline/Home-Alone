@@ -3,13 +3,14 @@
 @import url('https://fonts.googleapis.com/css?family=Amatic+SC');
 
 body {
-    background-image: url("../resources/gallery/fondHome.jpeg");
+    background-image: url("../resources/gallery/home_background.png");
     background-size: cover; /* Ajuste l'image pour couvrir tout l'écran */
     background-repeat: no-repeat; /* Empêche la répétition de l'image */
     background-attachment: fixed;
     background-position: center; /* Centre l'image */
-    align-items: center;
-    position: sticky;
+    position: absolute;
+    left: 10%;
+
 }
 
 h2{
@@ -60,7 +61,7 @@ button {
     background-color: #000000;
     border: 0.08em solid #000000;
     border-radius: 0.3em;
-    font-size: 12px;
+    font-size: 20px;
     cursor: pointer;
     box-shadow:0 0 10px #ffffff, 0 0 1000px #ffffff ;
     font-family: 'Kirang Haerang', cursive;

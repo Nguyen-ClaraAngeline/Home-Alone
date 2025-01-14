@@ -1,5 +1,5 @@
 .background{
-    background-image: url("../resources/gallery/bedroom_backround.png");
+    background-image: url("../resources/gallery/bedroom_background.png");
 }
 
 .hangman-container{
@@ -19,6 +19,27 @@
 }
 
 .hangman-container img:hover {
+    filter: drop-shadow(0 0 10px rgba(201, 152, 25, 0.452));
+    transform: scale(1.1);
+}
+
+.gameplate-container{
+    width: calc(min(1px, 100vw / 1920, 100vh / 1080) * 180); /* Set width based on the formula */
+    height: calc(min(1px, 100vw / 1920, 100vh / 1080) * auto); /* Adjust height */
+    position: absolute; 
+    top: 57%;
+    left: 55%;
+    transition: filter 0.1s ease, transform 0.1s ease;
+    cursor: pointer;
+}
+
+.gameplate-container img {
+    width: 100%; 
+    height: 100%; 
+    object-fit: contain; 
+}
+
+.gameplate-container img:hover {
     filter: drop-shadow(0 0 10px rgba(201, 152, 25, 0.452));
     transform: scale(1.1);
 }
