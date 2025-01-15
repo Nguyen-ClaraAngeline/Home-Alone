@@ -44,9 +44,6 @@ const traite_requete = function (req, res) {
       return;
     }
 
-    console.log({ pathname });
-    console.log(pathname.includes('cardflip'));
-
     // Dynamic Routes with Nunjucks
     if (pathname.includes('cardflip')) {
       const cards = [
