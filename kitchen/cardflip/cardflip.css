@@ -26,6 +26,7 @@ h1{
 
 .info-button{
     font-size: 1em;
+    cursor: pointer;
 }
 
 button{
@@ -237,4 +238,3 @@ p{
   .popup-footer button:hover {
     background-color: #a34a94;
   }
-

@@ -11,9 +11,9 @@
         "module": false,
         "__dirname": false
     },
-    // "globalstrict": true,
+    "globalstrict": false,
     "latedef": "nofunc",
-    "strict": true,
+//    "strict": true,
     "undef": true,
     "unused": true,
     "varstmt": true

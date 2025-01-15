@@ -1,133 +1,89 @@
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Card Game</title>
+  <link rel="stylesheet" href="cardflip.css">
+  <style>
+    body {
+      background-image: url("../../resources/gallery/Card_Game_Background.jpeg");
+      background-size: cover;
+      font-family: 'Arial', sans-serif;
+    }
+  </style>
+</head>
+<body>
+<h1>Parallel Universe</h1>
 
-    <title>cardGame</title>
+<div class="buttons">
+  <button class="close-button">
+    <a href="../../kitchen/kitchen.html">X</a>
+  </button>
+  <button class="close-button" onclick="showPopup()">?</button>
+</div>
 
-    <link rel="stylesheet" href="cardflip.css" />
+<div class="popup-container" id="popupContainer" style="display:none;">
+  <div class="popup">
+    <h2>Gameplay Tutorial</h2>
+    <p>Match the images by clicking to make pairs.</p>
+    <button onclick="hidePopup()">Got it</button>
+  </div>
+</div>
 
-    <style>
-      @import url("https://fonts.cdnfonts.com/css/marykate");
-      
-    </style>
-  </head>
-   <body style="background-image: url(../../Resources/gallery/Card_Game_Background.jpeg);">
-    <h1>Parallel Universe</h1>
-    <!-- Buttonsss-->
-    <div class="buttons">
-      <button>
-        <a href="../../kitchen/kitchen.html" id="button-link">X</a>
-      </button>
-      <button class="info-button" onclick="showPopup()">?</a></button>
-      <div class="popup-container" id="popupContainer">
-        <div class="popup">
-          <h2>Gameplay Tutorial</h2>
-          <img src="https://www.bakerross.co.uk/craft-ideas/wp-content/uploads/2022/06/K485.jpg" alt="Tutorial" />
-          <div class="popup-text">
-            Match the images by using <span>Click</span> to make pairs
-          </div>
-          <div class="popup-footer">
-            <button onclick="hidePopup()">Got it</button>
-          </div>
-        </div>
-      </div>
+<section class="memory-game">
+  
+    <div class="memory-card" data-framework="image1">
+      <img class="front-face" src="../../resources/gallery/Kitchen_Background_Present1.png" alt="image1">
+      <img class="back-face" src="../../resources/gallery/card-verso.png" alt="Card Back">
     </div>
+  
+    <div class="memory-card" data-framework="image4">
+      <img class="front-face" src="../../resources/gallery/cardflip-background.png" alt="image4">
+      <img class="back-face" src="../../resources/gallery/card-verso.png" alt="Card Back">
+    </div>
+  
+    <div class="memory-card" data-framework="image3">
+      <img class="front-face" src="../../resources/gallery/cardflip-background.png" alt="image3">
+      <img class="back-face" src="../../resources/gallery/card-verso.png" alt="Card Back">
+    </div>
+  
+    <div class="memory-card" data-framework="image2">
+      <img class="front-face" src="../../resources/gallery/cardflip-background.png" alt="image2">
+      <img class="back-face" src="../../resources/gallery/card-verso.png" alt="Card Back">
+    </div>
+  
+    <div class="memory-card" data-framework="image3">
+      <img class="front-face" src="../../resources/gallery/cardflip-background.png" alt="image3">
+      <img class="back-face" src="../../resources/gallery/card-verso.png" alt="Card Back">
+    </div>
+  
+    <div class="memory-card" data-framework="image4">
+      <img class="front-face" src="../../resources/gallery/cardflip-background.png" alt="image4">
+      <img class="back-face" src="../../resources/gallery/card-verso.png" alt="Card Back">
+    </div>
+  
+    <div class="memory-card" data-framework="image1">
+      <img class="front-face" src="../../resources/gallery/Kitchen_Background_Present1.png" alt="image1">
+      <img class="back-face" src="../../resources/gallery/card-verso.png" alt="Card Back">
+    </div>
+  
+    <div class="memory-card" data-framework="image2">
+      <img class="front-face" src="../../resources/gallery/cardflip-background.png" alt="image2">
+      <img class="back-face" src="../../resources/gallery/card-verso.png" alt="Card Back">
+    </div>
+  
+</section>
 
-    <div class="score"><h2>HINT:??</h2></div>
-    <!--  replace num by {{userScore}} -->
+<script src="cardflip.js"></script>
+<script>
+  function showPopup() {
+    document.getElementById('popupContainer').style.display = 'flex';
+  }
 
-    <section class="memory-game">
-      <div class="memory-card" data-framework="image1">
-        <img
-          alt="image1"
-          class="front-face"
-          src="../../resources/gallery/Kitchen_Background_Present1.png"
-        />
-        <img class="back-face" src="../../resources/gallery/card-verso.png" />
-      </div>
-
-      <div class="memory-card" data-framework="image1">
-        <img
-          class="front-face"
-          src="../../Resources/gallery/cardflip-background.png"
-          alt="image1"
-        />
-        <img class="back-face" src="../../Resources/gallery/card-verso.png" />
-      </div>
-
-      <div class="memory-card" data-framework="image2">
-        <img
-          class="front-face"
-          src="../../Resources/gallery/cardflip-background.png"
-          alt="image2"
-        />
-        <img class="back-face" src="../../Resources/gallery/card-verso.png" />
-      </div>
-
-      <div class="memory-card" data-framework="image2">
-        <img
-          class="front-face"
-          src="../../Resources/gallery/cardflip-background.png"
-          alt="image2"
-        />
-        <img class="back-face" src="../../Resources/gallery/card-verso.png" />
-      </div>
-
-      <div class="memory-card" data-framework="image3">
-        <img
-          class="front-face"
-          src="../../Resources/gallery/cardflip-background.png"
-          alt="image3"
-        />
-        <img class="back-face" src="../../Resources/gallery/card-verso.png" />
-      </div>
-
-      <div class="memory-card" data-framework="image3">
-        <img
-          class="front-face"
-          src="../../Resources/gallery/cardflip-background.png"
-          alt="image3"
-        />
-        <img class="back-face" src="../../Resources/gallery/card-verso.png" />
-      </div>
-
-      <div class="memory-card" data-framework="image4">
-        <img
-          class="front-face"
-          src="../../Resources/gallery/cardflip-background.png"
-          alt="image4"
-        />
-        <img class="back-face" src="../../Resources/gallery/card-verso.png" />
-      </div>
-
-      <div class="memory-card" data-framework="image4">
-        <img
-          class="front-face"
-          src="../../Resources/gallery/cardflip-background.png"
-          alt="image4"
-        />
-        <img class="back-face" src="../../Resources/gallery/card-verso.png" />
-      </div>
-
-      <div class="memory-card" data-framework="image5">
-        <img
-          class="front-face"
-          src="../../Resources/gallery/cardflip-background.png"
-          alt="image5"
-        />
-        <img class="back-face" src="../../Resources/gallery/card-verso.png" />
-      </div>
-    </section>
-  </body>
-  <script src="script.js"></script>
-  <script>
-    function showPopup() {
-      document.getElementById('popupContainer').style.display = 'flex';
-    }
-
-    function hidePopup() {
-      document.getElementById('popupContainer').style.display = 'none';
-    }
-  </script>
+  function hidePopup() {
+    document.getElementById('popupContainer').style.display = 'none';
+  }
+</script>
+</body>
 </html>

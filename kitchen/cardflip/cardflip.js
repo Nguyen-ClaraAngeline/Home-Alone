@@ -1,97 +1,85 @@
+'use strict';
+
 const cards = document.getElementsByClassName("memory-card");
-var message = document.getElementById("showMessage");
-
-console.log(message);
-
-message.style.display="none";
 
 let flipped = false;
-let firstCard;
-let secondCard;
+let firstCard = null;
+let secondCard = null;
 let lock = false;
-let count =0;
+let matchedPairs = 0;
+const totalPairs = cards.length / 2; // Assuming even number of cards
 
-var flipCard = function () {
-  if (lock === false) {
-    if (this === firstCard) return;
-    console.log("clicked");
-    this.classList.toggle("flip");
+const flipCard = function () {
+  if (lock || this === firstCard) {
+    return;
+  }
 
-    if (flipped == false) {
-      //click 1
-      flipped = true;
-      firstCard = this;
+  this.classList.add("flip");
+
+  if (!flipped) {
+    // First card flipped
+    flipped = true;
+    firstCard = this;
+  } else {
+    // Second card flipped
+    secondCard = this;
+    lock = true;
+
+    // Check for match
+    if (firstCard.dataset.framework === secondCard.dataset.framework) {
+      handleMatch();
     } else {
-      //click 2
-      flipped = false;
-      secondCard = this;
-
-      console.log(firstCard, secondCard);
-      console.log(firstCard.dataset.framework);
-      console.log(secondCard.dataset.framework);
-
-      matchCheck();
+      unflipCards();
     }
   }
 };
 
-const testDivs = Array.prototype.filter.call(cards, (card, i) => {
-  card.addEventListener("click", flipCard, false);
-});
+Array.from(cards).forEach((card) => card.addEventListener("click", flipCard));
 
-function matchCheck() {
-  if (firstCard.dataset.framework === secondCard.dataset.framework) {
-    cardMatched();
-    console.log("Event executed");
-    winGame(message);
-  } else {
-    unflipCard();
+function handleMatch() {
+  firstCard.removeEventListener("click", flipCard);
+  secondCard.removeEventListener("click", flipCard);
+  resetCards();
+
+  matchedPairs++;
+  if (matchedPairs === totalPairs) {
+    showWinMessage();
   }
 }
 
-function cardMatched() {
-  firstCard.removeEventListener("click", flipCard);
-  secondCard.removeEventListener("click", flipCard);
-
-  reset();
-}
-
-function unflipCard() {
-  lock = true;
-
+function unflipCards() {
   setTimeout(() => {
     firstCard.classList.remove("flip");
     secondCard.classList.remove("flip");
-    reset();
+    resetCards();
   }, 300);
 }
 
-function reset() {
-  flipped = false;
-  lock = false;
-  firstCard = null;
-  secondCard = null;
+function resetCards() {
+  [flipped, lock, firstCard, secondCard] = [false, false, null, null];
 }
 
-//to fix
-(function shuffle() {
-  Array.from(testDivs).forEach((card) => {
-    let position = Math.floor(Math.random() * 9);
-    card.style.order = position;
+(function shuffleCards() {
+  Array.from(cards).forEach((card) => {
+    card.style.order = Math.floor(Math.random() * cards.length);
   });
 })();
 
-
-function winGame(message) {
-    count++;
-    console.log(count);
-    if(count == 4){
-        console.log("you win");
-        console.log(message);
-        message.style.display="show";
-        
-    }
-   return count; 
+function showWinMessage() {
+  console.log("You win!");
+  showPopup();
 }
 
+function showPopup() {
+  const popup = document.getElementById("popupContainer");
+  if (popup) {
+    popup.style.display = "flex";
+  }
+}
 
+function hidePopup() {
+  const popup = document.getElementById("popupContainer");
+  if (popup) {
+    popup.style.display = "none";
+  }
+}
