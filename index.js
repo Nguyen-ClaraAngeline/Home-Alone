@@ -6,6 +6,8 @@ const http = require("http");
 const url = require("url");
 const fs = require("fs");
 const path = require("path");
+const nunjucks = require("nunjucks");
+nunjucks.configure('templates', { autoescape: true, express: false, watch: true });
 let mon_serveur;
 let port;
 
@@ -18,6 +20,10 @@ const req_identifier = require("./req_identifier.js");
 
 const req_statique = require("./req_statique.js");
 const req_erreur = require("./req_erreur.js");
+const req_ouvrir_kitchen = require("./kitchen/req_ouvrir_kitchen");
+const req_ouvrir_hallway = require("./hallway/req_ouvrir_hallway");
+const req_ouvrir_livingroom = require("./livingroom/req_ouvrir_livingroom");
+const req_ouvrir_bedroom = require("./bedroom/req_ouvrir_bedroom");
 
 // FONCTION DE CALLBACK APPELLEE POUR CHAQUE REQUETE
 
@@ -47,6 +53,18 @@ const traite_requete = function (req, res) {
         break;
       case "/req_identifier":
         req_identifier(req, res, query);
+        break;
+      case "/req_ouvrir_kitchen":
+        req_ouvrir_kitchen(req, res, query)
+        break;
+      case "/req_ouvrir_bedroom":
+        req_ouvrir_bedroom(req, res, query)
+        break;
+      case "/req_ouvrir_livingroom":
+        req_ouvrir_livingroom(req, res, query)
+        break;
+      case "/req_ouvrir_hallway":
+        req_ouvrir_hallway(req, res, query)
         break;
       default:
         const staticDir = __dirname;
