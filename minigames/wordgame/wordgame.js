@@ -27,7 +27,6 @@ document.querySelectorAll('.placeholder').forEach(placeholder => {
             this.setAttribute('data-answer', data);
             placeholder.classList.add('filled'); // Retire les underscores
 
-
             // Supprime le tag glissé
             const draggedTag = Array.from(document.querySelectorAll('.tag')).find(tag => tag.textContent === data);
             if (draggedTag) {
@@ -47,10 +46,8 @@ document.getElementById('validate').addEventListener('click', function () {
     });
     const result = document.getElementById('result');
     if (correct) {
-        result.textContent = "Bravo ! 🎉 Passez à la phrase suivante.";
-        result.style.color = "green";
+        window.location.href = '../../door/end_screen/sucess.html'; 
     } else {
-        result.textContent = "Erreur ! Réessayez. 😅";
-        result.style.color = "red";
+        window.location.href = '../../door/end_screen/failure.html'; 
     }
 });
