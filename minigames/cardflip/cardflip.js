@@ -129,9 +129,8 @@ function getHintMethod(button) {
   console.log(hintType);
 
   // Construct the URL dynamically
-  // const url = `/saveHint.js?hintType=${encodeURIComponent(hintType)}`; 
-  const url ="http://localhost:5000/saveHint.js";
+  const url = `/saveHint.js?hintType=${encodeURIComponent(hintType)}`; 
   console.log(url);
+
   window.location.href=url;
-  window.location.reload(url);
 };
