@@ -10,7 +10,7 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
+    font-family: 'MaryKate', sans-serif;
     text-align: center;
     padding: 20px;
     margin: 0;
@@ -36,6 +36,7 @@ body {
     align-items: center;
     text-align: center;
     padding-top: 25vh;
+    font-size:35px;
 }
 
 .phrase {
