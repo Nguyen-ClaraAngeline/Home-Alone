@@ -50,6 +50,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!displayWord.includes("_")) {
                 message.textContent = "You found the secret word!";
                 disableInput(false); // No need for New Word button if the game is won
+                gameOver();
+                
             }
         }
     });
@@ -84,3 +86,16 @@ document.addEventListener('DOMContentLoaded', () => {
     // Add event listener to the button
     newWordButton.addEventListener("click", generateNewWord);
 });
+
+//ADD WIN STATUS
+function gameOver() {
+    fetch('/minigames/hangman/win', {
+        method: 'GET',
+    }).then(() => {
+        console.log("Hangman completed. Sent data to server.");
+    }).catch((err) => {
+        console.error("Error sending data to server:", err);
+    });
+
+    generateNewWord();
+}
