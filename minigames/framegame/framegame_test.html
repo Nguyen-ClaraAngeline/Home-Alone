@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puzzle Game with Inventory</title>
+    <link rel="stylesheet" href="framegame_test.css">
+    <!-- <link rel="stylesheet" href="../../common/testNavBar/navbar.css">  -->
+</head>
+
+<body>
+    <button onclick="showInventoryBar()">Show</button>
+    <div class="inventory-bar" id="inventoryBar">
+        <button onclick="hideInventoryBar()">Hide</button>
+
+        <!-- Inventory items preloaded -->
+        <div class="inventory-item">
+            <img src="./assets/0_key.png" alt="Key" data-piece="0_key.png" draggable="true">
+        </div>
+        <div class="inventory-item">
+            <img src="./assets/1_text.png" alt="Text" data-piece="1_text.png" draggable="true">
+        </div>
+        <div class="inventory-item">
+            <img src="./assets/2_shadow.png" alt="Shadow" data-piece="2_shadow.png" draggable="true">
+        </div>
+        <div class="inventory-item">
+            <img src="./assets/3_teddybear.png" alt="Teddy Bear" data-piece="3_teddybear.png" draggable="true">
+        </div>
+        <div class="inventory-item">
+            <img src="./assets/4_knife.png" alt="Knife" data-piece="4_knife.png" draggable="true">
+        </div>
+        <div class="inventory-item">
+            <img src="./assets/5_clock.png" alt="Clock" data-piece="5_clock.png" draggable="true">
+        </div>
+        <div class="inventory-item">
+            <img src="./assets/6_rose.png" alt="Rose" data-piece="6_rose.png" draggable="true">
+        </div>
+    </div>
+
+    <div id="game-container">
+        <div id="board"></div>
+    </div>
+<script src="./framegame.js"></script>
+</body>
+</html>
