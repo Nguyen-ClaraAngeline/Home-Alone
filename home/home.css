@@ -3,6 +3,7 @@
 @import url('https://fonts.googleapis.com/css?family=Amatic+SC');
 
 body {
+    font-family: 'MaryKate', sans-serif;
     background-image: url("../resources/gallery/home_background.png");
     background-size: cover; /* Ajuste l'image pour couvrir tout l'écran */
     background-repeat: no-repeat; /* Empêche la répétition de l'image */
