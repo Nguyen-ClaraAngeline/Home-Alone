@@ -5,24 +5,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Puzzle test</title>
-  <link rel="stylesheet" type="text/css" href="puzzle.css" />
-  <link rel="stylesheet" type="text/css" href="../../common/room_style/minigame_Style.css">
+  <link rel="stylesheet" type="text/css" href="puzzleStyle.css" />
+  <!-- <link rel="stylesheet" type="text/css" href="../../common/room_style/minigame_Style.css"> -->
 </head>
 
 <body onload="init()">
-  <div class="main-container">
-    <div class="background">
 
       <h1>Land of memory</h1>
 
       <!-- {% if completed %}
       <p class="completion-message">Do you remember him?</p>
-      <script>
-        // Disable puzzle interactivity
-        document.onmousedown = null;
-        document.onmousemove = null;
-        document.onmouseup = null;
-      </script>
       {% endif %} -->
 
       <!--Header Button-->
@@ -52,13 +44,13 @@
       </div>
 
       <!--Puzzle canvas-->
+      <div class="center-container">
         <div class="image-container">
           <canvas id="canvas"></canvas>
           <div class="overlay"></div>
         </div>
-
-    </div>
-  </div>
+      </div>
+ 
 
   <script src="./puzzle.js"></script>
 </body>
