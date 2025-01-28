@@ -1,5 +1,4 @@
 [
-    {"name" : "cardFlip",
-    "hint" : "Flip Hintssss!!!!"
-}
+  { "name": "cardFlip", "hint": "Flip Hintssss!!!!" },
+  { "name": "labyrinth", "hint": "Laby Hintssss!!!!" }
 ]

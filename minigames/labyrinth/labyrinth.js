@@ -1,7 +1,8 @@
-const canvas = document.getElementById("myCanvas");
-const ctx = canvas.getContext("2d");
-
+const canvas = document.getElementById('myCanvas');
+const ctx = canvas.getContext('2d');
 const tileSize = 25;
+let hintButton = document.getElementById('hint-button');
+hintButton.style.visibility = 'hidden';
 
 canvas.height = tileSize * 28;
 canvas.width = tileSize * 36;
@@ -19,7 +20,6 @@ let rightPressed = false;
 let leftPressed = false;
 let upPressed = false;
 let downPressed = false;
-
 
 const map = [
   [
@@ -140,12 +140,12 @@ var tiles = [];
 for (var i = 0; i < map.length; i++) {
   tiles[i] = [];
   for (var j = 0; j < map[i].length; j++) {
-    tiles[i][j] = { x: 0, y: 0, type: "" };
+    tiles[i][j] = { x: 0, y: 0, type: '' };
   }
 }
 
 function drawBoard() {
-  ctx.fillStyle = "#543452";
+  ctx.fillStyle = '#543452';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 }
 
@@ -157,7 +157,7 @@ function drawMaze() {
       tiles[i][j].x = tileX;
       tiles[i][j].y = tileY;
       if (map[i][j] === 1) {
-        tiles[i][j].type = "wall";
+        tiles[i][j].type = 'wall';
         drawWall(tileX, tileY);
       } else {
         drawEmpty(tileX, tileY);
@@ -168,13 +168,13 @@ function drawMaze() {
 
 function drawWall(x, y) {
   // ctz.globalAlpha = "0.0";
-  ctx.fillStyle = "#2F2F2F";
+  ctx.fillStyle = '#2F2F2F';
   ctx.fillRect(x, y, tileSize, tileSize);
 }
 
 function drawEmpty(x, y) {
   // ctz.globalAlpha = "0.0";
-  ctx.fillStyle = "#a87691";
+  ctx.fillStyle = '#a87691';
 
   ctx.fillRect(x, y, tileSize, tileSize);
 }
@@ -188,7 +188,7 @@ function drawPlayer() {
     0,
     2 * Math.PI
   );
-  ctx.fillStyle = "#6f2233";
+  ctx.fillStyle = '#6f2233';
   ctx.fill();
   ctx.closePath();
 }
@@ -211,11 +211,11 @@ function updatePosition() {
 
 function checkCollision() {
   if (player.x + tileSize > canvas.width) {
-    console.log("That is where you started");
+    console.log('That is where you started');
     player.x = player.prevPos.x;
   }
   if (player.y + player.radius < 0) {
-    console.log("You won!");
+    console.log('You won!');
     // player.y = player.prevPos.y;
     cancelAnimationFrame(animation);
     gameOver();
@@ -228,7 +228,7 @@ function checkCollision() {
         player.x < b.x + tileSize - player.radius &&
         player.y + tileSize > b.y + player.radius &&
         player.y < b.y + tileSize - player.radius &&
-        b.type === "wall"
+        b.type === 'wall'
       ) {
         player.x = player.prevPos.x;
         player.y = player.prevPos.y;
@@ -239,12 +239,13 @@ function checkCollision() {
 
 function gameOver() {
   // drawBoard();
-  canvas.style.visibility = "hidden";
-  var win = document.querySelector(".win");
-  win.style.visibility = "visible";
+  canvas.style.visibility = 'hidden';
+  var win = document.querySelector('.win');
+  win.style.visibility = 'visible';
+  hintButton.style.visibility = 'visible';
 }
 
-document.addEventListener("keydown", function (e) {
+document.addEventListener('keydown', function (e) {
   if (e.keyCode === 37) {
     leftPressed = true;
   } else if (e.keyCode === 39) {
@@ -256,7 +257,7 @@ document.addEventListener("keydown", function (e) {
   }
 });
 
-document.addEventListener("keyup", function (e) {
+document.addEventListener('keyup', function (e) {
   if (e.keyCode === 37) {
     leftPressed = false;
   } else if (e.keyCode === 39) {
@@ -279,3 +280,33 @@ function update() {
 }
 
 animation = requestAnimationFrame(update);
+
+// Add click event listener
+if (hintButton) {
+  hintButton.addEventListener('click', function (event) {
+    event.preventDefault();
+    getHintMethod(hintButton);
+  });
+}
+
+function getHintMethod(button) {
+  const hintType = button.getAttribute('data-hint-type');
+  const url = `/saveHint.js?hintType=${encodeURIComponent(hintType)}`;
+
+  console.log(hintType, button);
+
+  // Use fetch to call the backend
+  fetch(url)
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error('Error in fetching the hint.');
+      }
+      return response.text();
+    })
+    .then((data) => {
+      console.log(`Hint saved: ${hintType}`);
+    })
+    .catch((error) => {
+      console.error('Error:', error);
+    });
+}
