@@ -31,12 +31,12 @@
     <h1>Parallel Universe</h1>
     #}
     <div class="buttons">
-      <button class="close-button">
+      <button class="action-button">
         <a href="../../kitchen/kitchen.html">X</a>
       </button>
-      <button class="close-button" onclick="showPopup()">?</button>
+      <button class="action-button" onclick="showPopup()">?</button>
+      <button class="action-button" id="hint-button" data-hint-type="cardFlip">Hint</button>
     </div>
-
 
     <div class="popup-container" id="popupContainer" style="display: none">
       <div class="popup">
@@ -46,12 +46,6 @@
       </div>
     </div>
 
-    
-    <div class="hint-button" id="hint-button">
-      {# <form action="../../saveHint.js"> #}
-        <span class="hint"><button onclick="getHintMethod(this)"; data-hint-type="cardFlip">  Hint </button></span>
-      {# </form> #}
-    </div>
     <p id="theData"></p>
 
     <section class="memory-game">

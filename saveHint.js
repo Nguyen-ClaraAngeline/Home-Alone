@@ -1,70 +1,95 @@
 const fs = require('fs');
-const http = require("http");
-const nunjucks = require("nunjucks");
-// const express = require("express");
-
-// const app = express();
-
-
 
 function saveHint(req, res) {
-        if(req.url.startsWith("/saveHint.js")) {
-            const query = new URL(req.url, `http://${req.headers.host}`).searchParams;
-            console.log(query);
-            console.log(req.url);
+  if (req.url.startsWith('/saveHint.js')) {
+    const query = new URL(req.url, `http://${req.headers.host}`).searchParams;
+    const hintType = query.get('hintType');
 
-            const hintType = query.get('hintType');
-            console.log(hintType +"hereeee ");
-            let readName;
-            let readHint;
+    if (!hintType) {
+      res.writeHead(400, { 'Content-Type': 'text/plain' });
+      res.end('Hint type is missing');
+      return;
+    }
 
-            //getting the hintType from query & load  hint.json file using the hintType to serch the hint corresponding to the game we got
-            //also - change the json file so that it contains all the hints togetherrrrrr!!!!!!
+    // Read the hints JSON file
+    fs.readFile(
+      './minigames/cardflip/data/hints.json',
+      'utf-8',
+      (err, data) => {
+        if (err) {
+          if (!res.headersSent) {
+            res.writeHead(500, { 'Content-Type': 'text/plain' });
+            res.end('Error loading hints');
+          }
+          return; // Stop further execution
+        }
 
-            fs.readFile("./minigames/cardflip/data/hints.json", "utf-8", (err, data) => {
-                
-                    if (err) { 
-                                res.end('Error loading messages.');
-                                    return;
-                    }
+        const allHints = JSON.parse(data);
+        const theHint = allHints.find((m) => m.name === hintType);
 
-                    //changing the format of the json file to facilitate writing of the hind, so change the reading to!!!!!!
-                        console.log("reading json file");
-                        const allHints = JSON.parse(data);
-                        console.log(allHints);
-                        const theHint = allHints.find(m => m.name === hintType)
+        if (!theHint) {
+          if (!res.headersSent) {
+            res.writeHead(404, { 'Content-Type': 'text/plain' });
+            res.end('Hint not found');
+          }
+          return; // Stop further execution
+        }
 
-                        if(theHint){
-                            name = theHint.name;
-                            hint = theHint.hint;
-                            console.log(name + " Name of the hint");
-                            console.log(hint + " Hint");
-                        }else{
-                            res.end("Hint not found");
-                            return;
-                        }
+        // Read the inventory JSON file
+        fs.readFile('./inventory/inventory.json', 'utf-8', (err, data) => {
+          if (err && err.code !== 'ENOENT') {
+            if (!res.headersSent) {
+              res.writeHead(500, { 'Content-Type': 'text/plain' });
+              res.end('Error loading inventory');
+            }
+            return; // Stop further execution
+          }
 
-                fs.readFile("./inventory/inventory.json", "utf-8", (err, data) => {
-                    let inventory =[];
-                        inventory = JSON.parse(data);
-                        inventory.push({
-                            name,
-                            hint
-                        });
+          const inventory = data ? JSON.parse(data) : [];
 
-                        fs.writeFile("./inventory/inventory.json",JSON.stringify(inventory),(err)=>{
-                                if(err){
-                                    res.end("Error while saving hint");
-                                    return;
-                                }
-                                res.end(); 
+          // Get the next ID and create a new entry
+          const nextId =
+            inventory.length > 0 ? inventory[inventory.length - 1].id + 1 : 1;
+          const newEntry = {
+            id: nextId,
+            name: theHint.name,
+            hint: theHint.hint,
+            createdDate: new Date().toISOString(),
+          };
 
-                        });
-                });
-            });
+          inventory.push(newEntry);
 
+          // Write the updated inventory back to the file
+          fs.writeFile(
+            './inventory/inventory.json',
+            JSON.stringify(inventory, null, 2),
+            (err) => {
+              if (err) {
+                if (!res.headersSent) {
+                  res.writeHead(500, { 'Content-Type': 'text/plain' });
+                  res.end('Error saving inventory');
+                }
+                return; // Stop further execution
+              }
+
+              // Respond with success
+              if (!res.headersSent) {
+                res.writeHead(200, { 'Content-Type': 'text/plain' });
+                res.end(
+                  `Hint "${newEntry.name}" saved successfully with ID: ${newEntry.id}`
+                );
+              }
+            }
+          );
+        });
+      }
+    );
+  } else {
+    if (!res.headersSent) {
+      res.writeHead(404, { 'Content-Type': 'text/plain' });
+      res.end('Not found');
+    }
   }
-  console.log(req.url);
-
 }
-module.exports = saveHint; 
+
+module.exports = saveHint;

@@ -12,11 +12,8 @@ const saveHint = require('./saveHint');
 const traite_requete = function (req, res) {
   const requete = url.parse(req.url, true);
   const pathname = requete.pathname;
-  console.log(pathname);
 
-  if(req.url.startsWith("/saveHint.js")) {
-    console.log("Gettiing url?");
-    console.log(req.url);
+  if (req.url.startsWith('/saveHint.js')) {
     saveHint(req, res);
   }
 
@@ -29,7 +26,7 @@ const traite_requete = function (req, res) {
       '.png': 'image/png',
       '.jpg': 'image/jpeg',
       '.html': 'text/html',
-      'webp': 'image/webp',
+      webp: 'image/webp',
     };
 
     const contentType = contentTypeMap[extname] || 'text/html';
@@ -54,18 +51,10 @@ const traite_requete = function (req, res) {
       return;
     }
 
-    if(req.url.startsWith('/saveHint.js')) {
+    if (req.url.startsWith('/saveHint.js')) {
       console.log(pathname);
       saveHint();
-      res.end();
-      return;
     }
-
-
-
-
-    res.writeHead(404, { 'Content-Type': 'text/html' });
-    res.end('<h1>404 Not Found</h1>');
   } catch (e) {
     console.error('Erreur : ', e.stack);
     console.error('Erreur : ', e.message);
@@ -83,6 +72,3 @@ const traite_requete = function (req, res) {
     console.log(`Serveur en écoute sur : http://localhost:${port}`);
   });
 })();
-
-
-//add option when url.startWith(saveHint) to call saveHint function
