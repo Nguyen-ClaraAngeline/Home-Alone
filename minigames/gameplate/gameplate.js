@@ -65,7 +65,6 @@ function verifierCollision() {
   } else if (joueur.x === 4 && joueur.y === 4) {
     message.textContent =
       "Gagné!";
-      gameOver();
   }
 }
 
@@ -99,14 +98,3 @@ document.addEventListener("keydown", (event) => {
 });
 
 genererPlateau();
-
-//ADD WIN STATUS
-function gameOver() {
-  fetch('/minigames/gameplate/win', {
-      method: 'GET',
-  }).then(() => {
-      console.log("Gameplate completed. Sent data to server.");
-  }).catch((err) => {
-      console.error("Error sending data to server:", err);
-  });
-}
