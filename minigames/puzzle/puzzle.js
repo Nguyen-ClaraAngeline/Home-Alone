@@ -19,6 +19,13 @@ let puzzleStage;
 
 //INITIALIZATION
 
+// Set up image loading and call function onImage once the image is fully loaded
+function init(){
+    img = new Image();
+    img.addEventListener('load', onImage, false);
+    img.src = "./assets/puzzle_pic.png"; // Set your image source here
+}
+
 //calculate the dimension of each puzzle piece
 function onImage() {
     pieceWidth = Math.floor(img.width / PUZZLE_SIZE);
@@ -28,6 +35,8 @@ function onImage() {
 
     setCanvas();
     initPuzzle();
+    shufflePuzzle(); // Shuffle puzzle immediately after initialization
+
 }
 
 function setCanvas() {
@@ -53,23 +62,43 @@ function initPuzzle() {
 
     // Split the image into puzzle pieces
     buildPieces();
-    shufflePuzzle();
 }
 
-function buildPieces() {
+// Initializes the puzzle pieces by dividing the image into smaller segments
+// (pieceWidth x pieceHeight) and storing their starting positions (sx, sy)
+const buildPieces = function(){
     let piece;
     let xPos = 0;
     let yPos = 0;
     for (let i = 0; i < PUZZLE_SIZE * PUZZLE_SIZE; i++) {
-        piece = { sx: xPos, sy: yPos };
-        pieces.push(piece);
+        piece = {};
+        piece.sx = xPos;
+        piece.sy = yPos;
+        pieces.push(piece); 
         xPos += pieceWidth;
-        if (xPos >= puzzleWidth) {
+        if(xPos >= puzzleWidth){
             xPos = 0;
             yPos += pieceHeight;
-        }
+        }       
     }
+    document.onmousedown = onPuzzleClick;
 }
+
+//VERSION_2
+// function buildPieces() {
+//     let piece;
+//     let xPos = 0;
+//     let yPos = 0;
+//     for (let i = 0; i < PUZZLE_SIZE * PUZZLE_SIZE; i++) {
+//         piece = { sx: xPos, sy: yPos };
+//         pieces.push(piece);
+//         xPos += pieceWidth;
+//         if (xPos >= puzzleWidth) {
+//             xPos = 0;
+//             yPos += pieceHeight;
+//         }
+//     }
+// }
 //Exemple result of buildPieces :
 //PUZZLE_SIZE = 2;
 // puzzleWidth = 200; 
@@ -85,23 +114,55 @@ function buildPieces() {
 // ]
 
 //Clear the entire canvas
+// function clearCanvas() {
+//     puzzleStage.clearRect(0, 0, puzzleWidth, puzzleHeight);
+// }
+
+// //SHUFFLE the array of pieces (shuffle the position of puzzle pieces)
+// function shufflePuzzle() {
+//     pieces = shuffleArray(pieces);
+//     drawPuzzle();
+//     document.onmousedown = onPuzzleClick;
+
+//      // Reset Winning message display 
+//     localStorage.removeItem("messageDisplayed");
+// }
+
+//Loop through each shuffled piece and draw them in its current position
+// function drawPuzzle() {
+//     clearCanvas();
+//     let piece;
+//     let xPos = 0;
+//     let yPos = 0;
+//     for (let i = 0; i < pieces.length; i++) {
+//         piece = pieces[i];
+//         piece.xPos = xPos;
+//         piece.yPos = yPos;
+
+//         puzzleStage.drawImage(img,
+//             piece.sx, piece.sy,
+//             pieceWidth, pieceHeight,
+//             xPos, yPos,
+//             pieceWidth, pieceHeight);
+//         puzzleStage.strokeRect(xPos, yPos, pieceWidth, pieceHeight);
+//         xPos += pieceWidth;
+//         if (xPos >= puzzleWidth) {
+//             xPos = 0;
+//             yPos += pieceHeight;
+//         }
+//     }
+// }
+
+// Clear the entire canvas
 function clearCanvas() {
     puzzleStage.clearRect(0, 0, puzzleWidth, puzzleHeight);
 }
 
-//SHUFFLE the array of pieces (shuffle the position of puzzle pieces)
-function shufflePuzzle() {
+//INTERACTIONS
+const shufflePuzzle = function (){
     pieces = shuffleArray(pieces);
-    drawPuzzle();
-    document.onmousedown = onPuzzleClick;
-
-     // Reset Winning message display 
-    localStorage.removeItem("messageDisplayed");
-}
-
-//Loop through each shuffled piece and draw them in its current position
-function drawPuzzle() {
     clearCanvas();
+
     let piece;
     let xPos = 0;
     let yPos = 0;
@@ -109,55 +170,65 @@ function drawPuzzle() {
         piece = pieces[i];
         piece.xPos = xPos;
         piece.yPos = yPos;
-
-        puzzleStage.drawImage(img,
-            piece.sx, piece.sy,
-            pieceWidth, pieceHeight,
-            xPos, yPos,
-            pieceWidth, pieceHeight);
+        puzzleStage.drawImage(img, piece.sx, piece.sy, pieceWidth, pieceHeight, xPos, yPos, pieceWidth, pieceHeight);
         puzzleStage.strokeRect(xPos, yPos, pieceWidth, pieceHeight);
         xPos += pieceWidth;
-        if (xPos >= puzzleWidth) {
+        if (xPos >= puzzleWidth){
             xPos = 0;
             yPos += pieceHeight;
-        }
+        }       
     }
 }
 
-//INTERACTIONS
+// Handles the user's click on the canvas to start moving a puzzle piece.
+const onPuzzleClick = function(e){
+    if(e.layerX || e.layerX == 0){
+        mouse.x = e.layerX - puzzleCanvas.offsetLeft;
+        mouse.y = e.layerY - puzzleCanvas.offsetTop;
+    }
+    else if(e.offsetX || e.offsetX == 0){
+        mouse.x = e.offsetX - puzzleCanvas.offsetLeft;
+        mouse.y = e.offsetY - puzzleCanvas.offsetTop;
+    }
 
-function onPuzzleClick(e) {
-    updateMousePosition(e);
     currentPiece = checkPieceClicked();
 
-    if (currentPiece) {
+    if(currentPiece != null){
         puzzleStage.clearRect(currentPiece.xPos, currentPiece.yPos, pieceWidth, pieceHeight);
         puzzleStage.save();
-        puzzleStage.globalAlpha = 0.9;
-        puzzleStage.drawImage(
-            img,
-            currentPiece.sx,
-            currentPiece.sy,
-            pieceWidth,
-            pieceHeight,
-            mouse.x - pieceWidth / 2,
-            mouse.y - pieceHeight / 2,
-            pieceWidth,
-            pieceHeight
-        );
+        puzzleStage.globalAlpha = .9;
+        puzzleStage.drawImage(img, currentPiece.sx, currentPiece.sy, pieceWidth, pieceHeight, mouse.x - (pieceWidth / 2), mouse.y - (pieceHeight / 2), pieceWidth, pieceHeight);
         puzzleStage.restore();
         document.onmousemove = updatePuzzle;
         document.onmouseup = pieceDropped;
     }
 }
 
-//Updates mouse.x and mouse.y based on the event's coordinates relative to the canvas
-function updateMousePosition(e) {
-    const rect = puzzleCanvas.getBoundingClientRect(); // Get canvas position relative 
-    //clientX - clientY get mouse's position relative to the viewport
-    mouse.x = e.clientX - rect.left; 
-    mouse.y = e.clientY - rect.top; 
-}
+// function onPuzzleClick(e) {
+//     updateMousePosition(e);
+//     currentPiece = checkPieceClicked();
+
+//     if (currentPiece) {
+//         puzzleStage.clearRect(currentPiece.xPos, currentPiece.yPos, pieceWidth, pieceHeight);
+//         puzzleStage.save();
+//         puzzleStage.globalAlpha = 0.9;
+//         puzzleStage.drawImage(
+//             img,
+//             currentPiece.sx,
+//             currentPiece.sy,
+//             pieceWidth,
+//             pieceHeight,
+//             mouse.x - pieceWidth / 2,
+//             mouse.y - pieceHeight / 2,
+//             pieceWidth,
+//             pieceHeight
+//         );
+//         puzzleStage.restore();
+//         document.onmousemove = updatePuzzle;
+//         document.onmouseup = pieceDropped;
+//     }
+// }
+
 
 //Loops through each piece in array to check if the mouse coordinates fall inside a piece's area 
 //then RETURN the piece being clicked on
@@ -178,55 +249,44 @@ function checkPieceClicked() {
 }
 
 //Track dragging state and redraw all puzzle pieces
-function updatePuzzle(e) {
+const updatePuzzle = function(e){
     currentDropPiece = null;
-    updateMousePosition(e);
-    clearCanvas();
+
+    if(e.layerX || e.layerX == 0){
+        mouse.x = e.layerX - puzzleCanvas.offsetLeft ;
+        mouse.y = e.layerY - puzzleCanvas.offsetTop;
+    }
+
+   clearCanvas();
 
     let piece;
     for (let i = 0; i < pieces.length; i++) {
         piece = pieces[i];
-        if (piece === currentPiece) continue;
 
-        puzzleStage.drawImage(
-            img,
-            piece.sx, piece.sy,
-            pieceWidth, pieceHeight,
-            piece.xPos, piece.yPos,
-            pieceWidth, pieceHeight
-        );
+        if(piece == currentPiece){
+            continue;
+        }
+
+        puzzleStage.drawImage(img, piece.sx, piece.sy, pieceWidth, pieceHeight, piece.xPos, piece.yPos, pieceWidth, pieceHeight);
         puzzleStage.strokeRect(piece.xPos, piece.yPos, pieceWidth, pieceHeight);
-
-        if (
-            mouse.x >= piece.xPos &&
-            mouse.x <= piece.xPos + pieceWidth &&
-            mouse.y >= piece.yPos &&
-            mouse.y <= piece.yPos + pieceHeight
-        ) {
-            currentDropPiece = piece;
-            puzzleStage.save();
-            puzzleStage.globalAlpha = 0.4;
-            puzzleStage.fillRect(piece.xPos, piece.yPos, pieceWidth, pieceHeight);
-            puzzleStage.restore();
+        if(currentDropPiece == null){
+            if(mouse.x < piece.xPos || mouse.x > (piece.xPos + pieceWidth) || 
+            mouse.y < piece.yPos || mouse.y > (piece.yPos + pieceHeight)) {
+                // Not over
+            } else {
+                currentDropPiece = piece;
+                puzzleStage.save();
+                puzzleStage.globalAlpha = .4;
+                puzzleStage.fillRect(currentDropPiece.xPos, currentDropPiece.yPos, pieceWidth, pieceHeight);
+                puzzleStage.restore();
+            }
         }
     }
-
     puzzleStage.save();
-    puzzleStage.globalAlpha = 0.6;
-    puzzleStage.drawImage(
-        img,
-        currentPiece.sx, currentPiece.sy,
-        pieceWidth, pieceHeight,
-        (mouse.x - pieceWidth / 2), (mouse.y - pieceHeight / 2),
-        pieceWidth, pieceHeight
-    );
+    puzzleStage.globalAlpha = .6;
+    puzzleStage.drawImage(img, currentPiece.sx, currentPiece.sy, pieceWidth, pieceHeight, mouse.x - (pieceWidth / 2), mouse.y - (pieceHeight / 2), pieceWidth, pieceHeight);
     puzzleStage.restore();
-    puzzleStage.strokeRect(
-        mouse.x - pieceWidth / 2,
-        mouse.y - pieceHeight / 2,
-        pieceWidth,
-        pieceHeight
-    );
+    puzzleStage.strokeRect(mouse.x - (pieceWidth / 2), mouse.y - (pieceHeight / 2), pieceWidth, pieceHeight);
 }
 
 function pieceDropped() {
@@ -277,102 +337,29 @@ function resetPuzzleAndCheckWin() {
     }
 
     if (gameWin) {
-        clearPuzzleLines();
-        displayCompletionMessage();
+        setTimeout(gameOver, 500);
     }
 }
 
-//remove border lines to show full image
-function clearPuzzleLines() {
-    clearCanvas();
-    for (let i = 0; i < pieces.length; i++) {
-        const piece = pieces[i];
-        puzzleStage.drawImage(
-            img,
-            piece.sx, piece.sy,
-            pieceWidth, pieceHeight,
-            piece.xPos, piece.yPos,
-            pieceWidth, pieceHeight
-        );
-    }
-}
-
-function displayCompletionMessage() {
-    if (localStorage.getItem("messageDisplayed")) {
-        return;
-    }
-
-    fetch("/complete-puzzle", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ pieces }),
-    })
-        .then(response => response.json())
-        .then(data => {
-            console.log(data.message);
-
-            // Mark the message as shown 
-            localStorage.setItem("messageDisplayed", "true");
-
-            // Reload the page so the server can update the display with the completed puzzle
-            window.location.reload();
-        })
-        .catch(error => console.error("Error:", error));
-}
-
-//Redraw the puzzle in completed from and disable user interaction
-function loadCompletedPuzzle(savedPieces) {
-    //ensure the function uses the positions of the pieces as stored (completed positions)
-    pieces = savedPieces;
-
-    pieceWidth = Math.floor(img.width / PUZZLE_SIZE);
-    pieceHeight = Math.floor(img.height / PUZZLE_SIZE);
-    puzzleWidth = pieceWidth * PUZZLE_SIZE;
-    puzzleHeight = pieceHeight * PUZZLE_SIZE;
-
-    setCanvas();
-    clearPuzzleLines();
-    for (let i = 0; i < pieces.length; i++) {
-        const piece = pieces[i];
-        puzzleStage.drawImage(
-            img,
-            piece.sx, piece.sy,
-            pieceWidth, pieceHeight,
-            piece.xPos, piece.yPos,
-            pieceWidth, pieceHeight
-        );
-    }
-
+function gameOver(){
     document.onmousedown = null;
     document.onmousemove = null;
     document.onmouseup = null;
-}
 
-function init() {
-    fetch("/puzzle-state") // Request saved puzzle state from the server
-        .then(response => response.json())
-        .then(data => {
-            img = new Image();
-            img.addEventListener("load", () => {
-                if (data.completed) {
-                    loadCompletedPuzzle(data.pieces);
-                    displayCompletionMessage(); 
-                } else {
-                    // Initialize a new puzzle
-                    onImage();
-                    localStorage.removeItem("messageDisplayed"); 
-                }
-            });
-            img.src = "./assets/Puzzle_siblings.jpg";
-        })
-        .catch(error => {
-            console.error("Error loading puzzle state:", error);
+    const winMessage = document.createElement('p');
+    winMessage.classList.add('completion-message');
+    winMessage.textContent = 'Do you remember him?';
+    document.body.appendChild(winMessage);
 
-            // Fall back to initializing a new puzzle if an error occurs
-            img = new Image();
-            img.addEventListener("load", onImage, false);
-            img.src = "./assets/Puzzle_siblings.jpg";
-        });
+    fetch('/minigames/puzzle/win', {
+        method: 'GET',
+    }).then(() => {
+        console.log("Puzzle completed. Sent data to server.");
+    }).catch((err) => {
+        console.error("Error sending data to server:", err);
+    });
+
+    initPuzzle(); 
 }
 
 //SHUFFLE FUNCTION
@@ -383,3 +370,5 @@ function shuffleArray(array) {
     }
     return array;
 }
+// Start the game immediately when the page is loaded
+window.onload = init;

@@ -1,33 +1,54 @@
 "use strict";
 
 const fs = require("fs");
+const path = require("path");
+
 const nunjucks = require("nunjucks");
 
-nunjucks.configure(__dirname, { autoescape: true });
-
-const USER_DATA_FILE = "./userData.json";
+nunjucks.configure(path.join(__dirname), {
+    autoescape: true,
+    noCache: true,
+});
 
 function req_puzzle(req, res) {
-    let userData;
-
-    // Read or initialize the user's game status
-    try {
-        userData = JSON.parse(fs.readFileSync(USER_DATA_FILE, "utf-8"));
-    } catch (e) {
-        // If the JSON file doesn't exist, create it with default values
-        userData = { completed: false };
-        fs.writeFileSync(USER_DATA_FILE, JSON.stringify(userData, null, 2));
-    }
-
-    // Render the puzzle page, passing the game completion status
-    const html = nunjucks.render("puzzle.html", {
-        completed: userData.completed,
-    });
-
-    // Respond with the rendered HTML
-    res.writeHead(200, { "Content-Type": "text/html" });
-    res.write(html);
-    res.end();
+    let page = fs.readFileSync('puzzle.html', 'utf-8')
+    page = nunjucks.renderString(page, { completed: false });
+    return page;
 }
 
-module.exports = req_puzzle;
+//save status of puzzle
+const minigameStatus = path.join(__dirname, "..", 'minigames_Status.json');
+
+function status_puzzle(req, res) {
+    const hint = { "puzzle": true };
+
+    try {
+        let minigameData = {};
+
+        if (fs.existsSync(minigameStatus)) {
+            const minigameContent = fs.readFileSync(minigameStatus, "utf-8");
+
+            if (minigameContent.trim() !== "") {
+                minigameData = JSON.parse(minigameContent);
+            }
+        }
+
+        // Merge the new status into the data
+        minigameData = { ...minigameData, ...hint };
+
+        fs.writeFileSync(minigameStatus, JSON.stringify(minigameData, null, 2), "utf-8");
+
+        console.log("Game status successfully written to minigames_Status.json.");
+        res.writeHead(200, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ success: true }));
+    }
+    catch (err) {
+        console.error("Error writing to minigames_Status.json:", err);
+
+        res.writeHead(500, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ error: "Failed to save data" }));
+        return;
+    }
+}
+
+module.exports = { req_puzzle, status_puzzle };
