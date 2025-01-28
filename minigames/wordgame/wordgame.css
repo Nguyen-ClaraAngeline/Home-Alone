@@ -73,7 +73,7 @@ body {
 }
 
 .placeholder::before {
-    content: "_ _ _ _ _";
+    content: "_ _ _ _";
     /* Affiche les underscores */
     position: absolute;
     color: #dd1a1a;

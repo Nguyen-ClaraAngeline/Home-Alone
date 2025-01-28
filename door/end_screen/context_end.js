@@ -3,10 +3,9 @@ const storyText = document.getElementById('story-text');
 const nextBtn = document.getElementById('next-btn');
 
 const storyData = [
-    { text: 'YAYYYYYYYYYYYYYYY' },
-    { text: 'BLAH' },
-    { text: 'BLAH' },
-    { text: 'BLAH' }
+    { text: 'The memories return—soft, fleeting.' },
+    { text: 'Her brother’s face is clearer now, his smile no longer stings. The guilt lingers, but it loosens its grip.' },
+    { text: 'A breeze brushes past, almost like a whisper, almost like forgiveness.' },
 ];
 
 let currentPage = 0;

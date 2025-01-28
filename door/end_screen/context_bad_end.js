@@ -3,10 +3,9 @@ const storyText = document.getElementById('story-text');
 const nextBtn = document.getElementById('next-btn');
 
 const storyData = [
-    { text: 'NOOOOOOOOOOOOOOOO' },
-    { text: 'BLAH' },
-    { text: 'BLAH' },
-    { text: 'BLAH' }
+    { text: 'The whispers grow louder. She remembers it all—the silence, his cries, the empty house.' },
+    { text: 'His voice follows her, pulling her back.' },
+    { text: 'The day he died loops endlessly, the dark closing in.' },
 ];
 
 let currentPage = 0;
