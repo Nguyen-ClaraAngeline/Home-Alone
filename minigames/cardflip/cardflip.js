@@ -10,7 +10,7 @@ let matchedPairs = 0;
 const totalPairs = cards.length / 2;
 
 let hintButton = document.getElementById('hint-button');
-// hintButton.style.visibility = 'hidden';
+hintButton.style.visibility = 'hidden';
 
 function flipCard() {
   if (lockBoard || this === firstCard) return;
@@ -44,7 +44,8 @@ function handleMatch() {
 
   if (matchedPairs === totalPairs) {
     // All pairs matched
-    handleGameWin();
+    hintButton.style.visibility = 'visible';
+
   }
 
   resetBoard();
@@ -70,10 +71,6 @@ function resetBoard() {
   ];
 }
 
-// function handleGameWin() {
-
-// }
-
 // Attach click event listener to each card
 cards.forEach((card) => card.addEventListener('click', flipCard));
 
@@ -91,46 +88,56 @@ function hidePopup() {
   }
 }
 
-// function show() {
-//   fetch('http://localhost:5000/minigames/cardflip/data/hints.json')
-//     // .then (result => result.json())
-//     // .then(console.log);
-//     .then(function (response) {
-//       return response.json();
-//     })
-//     .then(function (data) {
-//       // passingData = data.cardFlip;
-//       document.getElementById('theData').innerHTML += data.cardflip;
-//       // console.log({passingData})
-//     })
-//     .catch(function (err) {
-//       console.log(err);
-//     });
-//   let hintttt = document
-//     .getElementById('theData')
-//     .setAttribute('style', 'visibility:visible');
+function show() {
+  fetch('http://localhost:5000/minigames/cardflip/data/hints.json')
+    .then(function (response) {
+      return response.json();
+    })
+    .then(function (data) {
+      document.getElementById('theData').innerHTML += data.cardflip;
+    })
+    .catch(function (err) {
+      console.log(err);
+    });
+  let hintttt = document
+    .getElementById('theData')
+    .setAttribute('style', 'visibility:visible');
 
-//   fetch('http://localhost:5000/inventory/inventory.json', {
-//     method: 'POST',
-//     body: JSON.stringify(data),
-//     headers: {
-//       'Content-type': 'application/json',
-//     },
-//   })
-//     .then((response) => response.json())
-//     .then((data) => console.log(data));
-// }
+  fetch('http://localhost:5000/inventory/inventory.json', {
+    method: 'POST',
+    body: JSON.stringify(data),
+    headers: {
+      'Content-type': 'application/json',
+    },
+  })
+    .then((response) => response.json())
+    .then((data) => console.log(data));
+}
+
+// Add click event listener
+if (hintButton) {
+  hintButton.addEventListener('click', function (event) {
+    event.preventDefault();
+    getHintMethod(hintButton);
+  });
+}
 
 function getHintMethod(button) {
-  console.log('Button clicked');
-  
-  // Get the hintType value from the button's data-hint-type attribute
   const hintType = button.getAttribute('data-hint-type');
-  console.log(hintType);
+  const url = `/saveHint.js?hintType=${encodeURIComponent(hintType)}`;
 
-  // Construct the URL dynamically
-  const url = `/saveHint.js?hintType=${encodeURIComponent(hintType)}`; 
-  console.log(url);
-
-  window.location.href=url;
-};
+  // Use fetch to call the backend
+  fetch(url)
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error('Error in fetching the hint.');
+      }
+      return response.text();
+    })
+    .then((data) => {
+      console.log(`Hint saved: ${hintType}`);
+    })
+    .catch((error) => {
+      console.error('Error:', error);
+    });
+}
