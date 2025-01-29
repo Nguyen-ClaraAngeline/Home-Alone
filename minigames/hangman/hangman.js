@@ -12,8 +12,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const wrongLetters = document.getElementById("wrong-letters");
     const hangmanParts = document.querySelectorAll(".part");
     const newWordButton = document.getElementById("new-word-button");
-    const hintButton = document.getElementById("hint-button");
-    // hintButton.style.visibility = "hidden";
+    let hintButton = document.getElementById("hint-button");
+    hintButton.style.visibility = "hidden";
 
     wordDisplay.textContent = displayWord.join(" ");
   
@@ -87,34 +87,35 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Add event listener to the button
     newWordButton.addEventListener("click", generateNewWord);
+    
+    if (hintButton) {
+        hintButton.addEventListener('click', function (event) {
+          event.preventDefault();
+          getHintMethod(hintButton);
+        });
+      }
+      
+      function getHintMethod(button) {
+        const hintType = button.getAttribute('data-hint-type');
+        const url = `/saveHint.js?hintType=${encodeURIComponent(hintType)}`;
+      
+        console.log(hintType, button);
+      
+        // Use fetch to call the backend
+        fetch(url)
+          .then((response) => {
+            if (!response.ok) {
+              throw new Error('Error in fetching the hint.');
+            }
+            return response.text();
+          })
+          .then((data) => {
+            console.log(`Hint saved: ${hintType}`);
+          })
+          .catch((error) => {
+            console.error('Error:', error);
+          });
+      }
 });
 
 
-if (hintButton) {
-    hintButton.addEventListener('click', function (event) {
-      event.preventDefault();
-      getHintMethod(hintButton);
-    });
-  }
-  
-  function getHintMethod(button) {
-    const hintType = button.getAttribute('data-hint-type');
-    const url = `/saveHint.js?hintType=${encodeURIComponent(hintType)}`;
-  
-    console.log(hintType, button);
-  
-    // Use fetch to call the backend
-    fetch(url)
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error('Error in fetching the hint.');
-        }
-        return response.text();
-      })
-      .then((data) => {
-        console.log(`Hint saved: ${hintType}`);
-      })
-      .catch((error) => {
-        console.error('Error:', error);
-      });
-  }
