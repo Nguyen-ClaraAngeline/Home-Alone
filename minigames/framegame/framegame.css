@@ -1,0 +1,62 @@
+
+
+
+
+.drop-zone {
+    width: 500px;
+    height: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #000000;
+    position: absolute;
+    
+
+    background-image: url("assets/fond.png");
+    background-size: 1100px 600px;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+
+
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    background-image: url("assets/background.png") ;
+    background-color: #000000;
+
+
+}
+
+.showbuttoninventaire{
+    position: absolute; top: 5px; left: 10px;
+
+}
+
+.closebuttongame{
+    position: absolute; top: 5px; right: 10px;
+
+}
+
+
+
+
+
+.dropped-piece {
+    
+    position: absolute;
+    top: 100px;
+    width: 300px; /* Largeur de la pièce */
+    height: 300px; /* Hauteur de la pièce */
+}
+
