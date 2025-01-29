@@ -294,6 +294,7 @@ function getHintMethod(button) {
   const url = `/saveHint.js?hintType=${encodeURIComponent(hintType)}`;
 
   console.log(hintType, button);
+  window.console.log("Hint added");
 
   // Use fetch to call the backend
   fetch(url)
