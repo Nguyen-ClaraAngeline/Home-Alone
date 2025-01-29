@@ -5,104 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ma Page avec Barre d'Inventaire</title>
     <link rel="stylesheet" href="../../common/inventaire/inventaire.css">
-    <style>
-
-
-
-
-        .drop-zone {
-            width: 500px;
-            height: 500px;
-            border: 2px dashed #000000;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            color: #000000;
-            position: relative;
-            background-image: url("assets/fond.png");
-            background-size: contain;
-            background-repeat: no-repeat;
-            background-position: center;
-        }
-
-
-
-
-        body {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-            font-family: Arial, sans-serif;
-
-        }
-
-        .showbuttoninventaire{
-            position: absolute; top: 5px; left: 10px;
- 
-        }
-
-        
-
-        .dropped-piece {
-            position: absolute;
-            width: 500px; /* Largeur de la pièce */
-            height: 500px; /* Hauteur de la pièce */
-        }
-
-
-    </style>
+    <link rel="stylesheet" href="framegame.css">
 </head>
 <body>
-    <!-- Zone de dépôt pour les images -->
+    <button  onclick="window.location.href='../../hallway/hallway.html'"  class="closebuttongame" >x</button>
     <div id="dropZone" class="drop-zone">
-        Déposez les pièces du puzzle ici
     </div>
 
     <script src="../../common/inventaire/inventaire.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const dropZone = document.getElementById('dropZone');
-
-            // Empêcher le comportement par défaut lors du survol de la zone de dépôt
-            dropZone.addEventListener('dragover', (event) => {
-                event.preventDefault();
-            });
-
-            dropZone.addEventListener('drop', (event) => {
-                event.preventDefault();
-                const imageId = event.dataTransfer.getData('text/plain');
-                const image = document.getElementById(imageId);
-                if (image) {
-                    const clonedImage = image.cloneNode(true);
-                    clonedImage.classList.add('dropped-piece');
-
-                    // Position prédéfinie pour la pièce déposée
-                    const predefinedPositions = [
-                        { left: '50px', top: '50px' },
-                        { left: '150px', top: '50px' },
-                        { left: '250px', top: '50px' },
-                        // Ajoutez d'autres positions si nécessaire
-                    ];
-
-                    // Assigner une position fixe basée sur l'ID de l'image
-                    const positionIndex = parseInt(imageId) - 1;
-                    if (predefinedPositions[positionIndex]) {
-                        clonedImage.style.left = predefinedPositions[positionIndex].left;
-                        clonedImage.style.top = predefinedPositions[positionIndex].top;
-                    } else {
-                        // Si aucune position prédéfinie n'est disponible, placer au centre
-                        clonedImage.style.left = '50%';
-                        clonedImage.style.top = '50%';
-                        clonedImage.style.transform = 'translate(-50%, -50%)';
-                    }
-
-                    dropZone.appendChild(clonedImage);
-                }
-            });
-        });
-    </script>
+    <script src="framegame.js"></script>
 </body>
 </html>
