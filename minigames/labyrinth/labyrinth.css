@@ -164,3 +164,8 @@ a:hover{
 .popup-footer button:hover {
   background-color: #a34a94;
 }
+
+html, body {
+  overflow: hidden;
+  height: 100%;
+}
