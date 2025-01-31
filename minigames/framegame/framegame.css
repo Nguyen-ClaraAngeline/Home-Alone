@@ -38,14 +38,11 @@ body {
 
 }
 
-.showbuttoninventaire{
-    position: absolute; top: 5px; left: 10px;
-
-}
 
 .closebuttongame{
-    position: absolute; top: 5px; right: 10px;
-
+    position: absolute;
+    top: 80px;
+    right: 10px;
 }
 
 
@@ -60,3 +57,38 @@ body {
     height: 300px; /* Hauteur de la pièce */
 }
 
+
+.popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(18, 18, 18, 0.8);
+    color: white;
+    padding: 50px;
+    border-radius: 10px;
+    font-family: 'MaryKate', sans-serif;
+    font-size: 47px; 
+    text-align: center;
+    z-index: 1000;
+}
+
+.hidden {
+    display: none;
+}
+
+.popup button {
+    margin: 10px;
+    padding: 10px 20px;
+    background: #8d2777;
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+    font-family: 'MaryKate', sans-serif;
+    font-size: 40px; 
+}
+
+.popup button:hover {
+    background: #600f59;
+}

@@ -17,8 +17,9 @@ video {
   width: var(--video-width); 
   height: var(--video-height); 
   transform: scale(2) rotate(272deg); 
-  filter: brightness(50%);
+  filter: brightness(50%) drop-shadow(-10px 0px 5px  #00000083);
   pointer-events: none;
+
 }
 
 @keyframes WalkingClaireLefttoRight {

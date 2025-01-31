@@ -15,7 +15,7 @@ body {
     left: 0;
     width: 100%;
     height: 70px;
-    background-color: #342a33;
+    background-color: #342a3372;
     color: white;
     display: flex;
     justify-content: space-evenly;
@@ -30,7 +30,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: #444;
+    background-color: #44444461;
     border: 1px solid #666;
     border-radius: 5px;
     text-align: center;
