@@ -51,9 +51,9 @@ const traite_requete = function (req, res) {
       return;
     }
 
-    if (req.url.startsWith('/saveHint.js')) {
+    if (req.url.startsWith('/saveHint')) {
       console.log(pathname);
-      saveHint();
+      saveHint(req,res);
     }
   } catch (e) {
     console.error('Erreur : ', e.stack);

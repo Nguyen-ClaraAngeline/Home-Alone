@@ -45,7 +45,6 @@ function handleMatch() {
   if (matchedPairs === totalPairs) {
     // All pairs matched
     hintButton.style.visibility = 'visible';
-
   }
 
   resetBoard();
