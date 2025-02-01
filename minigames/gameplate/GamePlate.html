@@ -8,9 +8,20 @@
 <body>
     <header>    
         <div class="topnavbar">
-        <button>?</button>
+        <button class="hint-button" id="hint-button" data-hint-type="gameplate">Hint</button>
         <button onclick="window.location.href='../../bedroom/bedroom.html'">x</button>
-        <!-- <button onclick="window.location.href='../bedroom.html'">x</button> -->
+          <button class="action-button" onclick="showPopup()">?</button>
+
+          
+        </div>
+    
+        <div class="popup-container" id="popupContainer" style="display: none">
+          <div class="popup">
+            <h2>Gameplay Tutorial</h2>
+            <p>Match the images by clicking to make pairs.</p>
+            <button onclick="hidePopup()">Got it</button>
+          </div>
+        </div>
         </div>
     </header>
     <div id="jeu-container">

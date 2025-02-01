@@ -17,6 +17,9 @@ let pieceHeight;
 let puzzleCanvas; 
 let puzzleStage;
 
+let hintButton = document.getElementById("hint-button");
+hintButton.style.visibility = "hidden";
+
 //INITIALIZATION
 
 // Set up image loading and call function onImage once the image is fully loaded
@@ -338,6 +341,8 @@ function resetPuzzleAndCheckWin() {
 
     if (gameWin) {
         setTimeout(gameOver, 500);
+        let hintButton = document.getElementById("hint-button");
+        hintButton.style.visibility = "visible";
     }
 }
 
@@ -372,3 +377,34 @@ function shuffleArray(array) {
 }
 // Start the game immediately when the page is loaded
 window.onload = init;
+
+if (hintButton) {
+    hintButton.addEventListener('click', function (event) {
+      event.preventDefault();
+      getHintMethod(hintButton);
+    });
+  }
+  
+  function getHintMethod(button) {
+    const hintType = button.getAttribute('data-hint-type');
+    const url = `/saveHint.js?hintType=${encodeURIComponent(hintType)}`;
+  
+    console.log(hintType, button);
+  
+    // Use fetch to call the backend
+    fetch(url)
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error('Error in fetching the hint.');
+        }
+        return response.text();
+      })
+      .then((data) => {
+        console.log(`Hint saved: ${hintType}`);
+      })
+      .catch((error) => {
+        console.error('Error:', error);
+      });
+  }
+  
+  

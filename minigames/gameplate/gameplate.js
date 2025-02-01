@@ -1,6 +1,10 @@
 const plateau= document.getElementById("plateau");
 const message =document.getElementById("message");
 
+let hintButton = document.getElementById("hint-button");
+hintButton.style.visibility = "hidden";
+
+
 let joueur = { x: 0, y: 0 };
 let ennemi = { x: 4, y: 4 }; 
 
@@ -65,6 +69,7 @@ function verifierCollision() {
   } else if (joueur.x === 4 && joueur.y === 4) {
     message.textContent =
       "Gagné!";
+      hintButton.style.visibility = "visible";
   }
 }
 
@@ -98,3 +103,48 @@ document.addEventListener("keydown", (event) => {
 });
 
 genererPlateau();
+
+
+function showPopup() {
+  const popup = document.getElementById('popupContainer');
+  if (popup) {
+    popup.style.display = 'flex';
+  }
+}
+
+function hidePopup() {
+  const popup = document.getElementById('popupContainer');
+  if (popup) {
+    popup.style.display = 'none';
+  }
+}
+
+if (hintButton) {
+  hintButton.addEventListener('click', function (event) {
+    event.preventDefault();
+    getHintMethod(hintButton);
+  });
+}
+
+function getHintMethod(button) {
+  const hintType = button.getAttribute('data-hint-type');
+  const url = `/saveHint.js?hintType=${encodeURIComponent(hintType)}`;
+
+  console.log(hintType, button);
+
+  // Use fetch to call the backend
+  fetch(url)
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error('Error in fetching the hint.');
+      }
+      return response.text();
+    })
+    .then((data) => {
+      console.log(`Hint saved: ${hintType}`);
+    })
+    .catch((error) => {
+      console.error('Error:', error);
+    });
+}
+

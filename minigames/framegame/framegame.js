@@ -12,6 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
     messagePopup.innerHTML = `<p>That should be right</p><button onclick="closeMessagePopup()">Close</button>`;
     document.body.appendChild(messagePopup);
 
+
     dropZone.addEventListener('dragover', (event) => {
         event.preventDefault();
     });
