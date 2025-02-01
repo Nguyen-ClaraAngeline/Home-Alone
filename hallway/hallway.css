@@ -3,22 +3,25 @@
 }
  
 .laby-container{
-    width: calc(min(1px, 100vw / 1920, 100vh / 1080) * 280); /* Set width based on the formula */
+    width: calc(min(1px, 100vw / 1920, 100vh / 1080) * 350); /* Set width based on the formula */
     height: calc(min(1px, 100vw / 1920, 100vh / 1080) * auto); /* Adjust height */
     position: absolute;
-    bottom: 4%;
-    left: 11.7%;
+    top: 35%;
+    left: 10%;
     transition: filter 0.1s ease, transform 0.1s ease;
     cursor: pointer;
+    transform: scale(0.8);
+
 }
 .laby-container img {
     width: 100%;
     height: 100%;
     object-fit: contain;
 }
-#labyrith:hover {
+.laby-container img:hover {
     filter: drop-shadow(0 0 5px #ff9900);
-    transform: scale(1.05);
+    filter: opacity(100%);
+
 }
  
 .door-container{
@@ -34,10 +37,11 @@
     width: 100%;
     height: 100%;
     object-fit: contain;
+    filter: opacity(0%);
 }
 #door:hover {
     filter: drop-shadow(0 0 5px #ff9900);
-    transform: scale(1.05);
+
 }
  
 /*indice box*/
@@ -171,3 +175,84 @@
     filter: drop-shadow(0 0 5px #ff9900);
     transform: scale(1.05);
 }
+
+.labygif-container{
+    width: calc(min(1px, 100vw / 1920, 100vh / 1080) * 350); /* Set width based on the formula */
+    height: calc(min(1px, 100vw / 1920, 100vh / 1080) * auto); /* Adjust height */
+    position: absolute;
+    top: 52%;
+    left: 6.5%;
+    transition: filter 0.1s ease, transform 0.1s ease;
+    cursor: pointer;
+    transform: scale(0.1);
+    mix-blend-mode: screen;
+    filter: contrast(200%);
+
+}
+.labygif-container img{
+    pointer-events: none;
+    position: absolute;
+    object-fit: contain;
+    mix-blend-mode: screen;
+
+}
+
+ 
+.light-container1 img {
+    pointer-events: none;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode: screen;
+    animation: infinite 10s LIGHT;
+
+}
+
+.light-container2 img {
+    pointer-events: none;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode:hard-light;
+    animation: infinite 10s fadeIn;
+
+}
+
+@keyframes fadeIn {
+    0% {
+        opacity: 20%;
+    }
+    20% {
+        opacity: 100%;
+    }
+    50% {
+        opacity: 20%;
+    }
+    80% {
+        opacity: 100%;
+    }
+    100% {
+        opacity: 20%;
+    }
+
+}
+
+
+@keyframes LIGHT {
+    0% { opacity: 0; }
+    1% { opacity: 100%; }
+    2% { opacity: 80%; }
+    3% { opacity: 0%; }
+    6% { opacity: 100%; }
+    10% { opacity: 60%; }
+    60% { opacity: 0%; }
+    62% { opacity: 100%; }
+    63% { opacity: 0%; }
+    
+}
+
+
+
+

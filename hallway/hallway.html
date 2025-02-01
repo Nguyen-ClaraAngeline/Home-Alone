@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" type="text/css" href="../hallway/hallway.css">
+    <link rel="stylesheet" type="text/css" href="hallway.css">
     <link rel="stylesheet" type="text/css" href="../common/room_style/room_style.css">
     <link rel="stylesheet" type="text/css" href="../common/Claire/Claire.css">
     <link rel="stylesheet" type="text/css" href="../common/inventaire/inventaire.css">
@@ -12,72 +12,105 @@
 </head>
 
 <body>
+
     <div class="main-container">
         <div class="background">
-            <!--Labirith indice-->
+
+            <!-- Labyrinth Indice -->
             <div class="laby-container">
                 <a href="../minigames/labyrinth/labyrinth.html">
-                    <img src="../resources/gallery/indice_labyrinth.png" id="labyrith">
+                    <img src="../resources/gallery/indice_labyrinth.png" id="labyrinth" alt="Labyrinth Indice">
                 </a>
             </div>
 
-            <!--livingroom Arrow -->
-            <a href="../livingroom/livingroom.html"  id="leftArrow" class="arrow-button left-arrow">
+            <!-- Living Room Arrow -->
+            <a href="../livingroom/livingroom.html" id="leftArrow" class="arrow-button left-arrow">
                 <img src="../resources/gallery/left_arrow.png" alt="Left Arrow">
             </a>
 
-            <!--Exit door game -->
+            <!-- Exit Door Game -->
             <div class="door-container" id="door-container">
                 <a href="../minigames/framegame/framegame.html">
-                    <img src="../resources/gallery/indice_door.png" id="door">
+                    <img src="../resources/gallery/indice_door.png" id="door" alt="Door Indice">
                 </a>
             </div>
 
-
+            <!-- Box -->
+            <div class="box-container" data-text="A toy car? But it doesn't seem to be mine...?" 
+                data-img-secondaire="../resources/gallery/toy_car.png">
+                <img src="../resources/gallery/hallway_box.png" id="box" alt="Box">
             </div>
 
-            <!--boite-->
-            <div class="box-container" data-text="A toy car? But it doesn't seem to be mine...?" data-img-secondaire="/resources/gallery/toy_car.png">
-                <img src="/resources/gallery/hallway_box.png" id="box">
+            <!-- Desk -->
+            <div class="desk-container" data-text="Oh 42.30?! That's deadly to have!" 
+                data-img-secondaire="../resources/gallery/termometre.png">
+                <img src="../resources/gallery/hallway_desk.png" id="desk" alt="Desk">
             </div>
 
-            <!--desk-->
-            <div class="desk-container" data-text="Oh 42.30?! That's deadly to have!" data-img-secondaire="/resources/gallery/termometre.png">
-                <img src="/resources/gallery/hallway_desk.png" id="desk">
+            <!-- Clock -->
+            <div class="clock-container" data-text="The clock hasn't changed time for a while now... I feel like the time is passing so slowly" 
+                data-img-secondaire="../resources/gallery/hallway_clock.png">
+                <img src="../resources/gallery/hallway_clock.png" id="clock" alt="Clock">
             </div>
 
-            <!--clock-->
-            <div class="clock-container" data-text="The clock hasn't changed time for a while now... I feel like the time is passing so slowly" data-img-secondaire="/resources/gallery/hallway_clock.png">
-                <img src="/resources/gallery/hallway_clock.png" id="clock">
+            <!-- Mirror -->
+            <div class="mirror-container" data-text="This isn't my reflection! Who's reflection is this?" 
+                data-img-secondaire="../resources/gallery/broken_mirror.png">
+                <img src="../resources/gallery/hallway_mirror.png" id="mirror" alt="Mirror">
             </div>
 
-            <!--mirror-->
-            <div class="mirror-container" data-text="This isn't my reflexion! Who's reflexion is this!" data-img-secondaire="/resources/gallery/broken_mirror.png">
-                <img src="/resources/gallery/hallway_mirror.png" id="mirror">
+            <!-- Painting 1 -->
+            <div class="painting-container" data-text="This painting feels off..." 
+                data-img-secondaire="../resources/gallery/hallway_paintin1.png">
+                <img src="../resources/gallery/hallway_paintin1.png" id="painting1" alt="Painting 1">
             </div>
 
-             <!--picture 1-->
-             <div class="painting-container" data-text="This isn't my reflexion! Who's reflexion is this!" data-img-secondaire="/resources/gallery/hallway_paintin1">
-                <img src="/resources/gallery/hallway_paintin1.png" id="hallway_paintin1">
+            <!-- Painting 2 -->
+            <div class="picture-container" data-text="This paper was hidden behind the painting, I wonder who it's for..." 
+                data-img-secondaire="../resources/gallery/letter.png">
+                <img src="../resources/gallery/hallway_paintin2.png" id="picture2" alt="Painting 2">
             </div>
-    
-
-
-             <!--picture 2-->
-             <div class="picture-container" data-text="This paper was hidden behing this painting, I wonder who it's for..." data-img-secondaire="/resources/gallery/letter.png">
-                <img src="/resources/gallery/hallway_paintin2.png" id="picture">
+         <!-- Labyrinth GIF  
+            <div class="labygif-container">
+                <img src="../resources/gallery/labygif.gif" >
             </div>
+            -->  
+        
 
+            <!-- Video Animation -->
             <video autoplay muted>
                 <source src="../common/Claire/clairenew.webm" type="video/webm">
+            </video>
 
-        </div>
-    </div>
+            
 
-    <script src="../hallway/hallway.js"></script>
+
+            <div class="light-container1">
+                <img src="../resources/gallery/hallway_light1.png" >
+            </div>
+
+
+            <div class="light-container2">
+                <img src="../resources/gallery/hallway_light2.png" >
+            </div>
+
+
+
+
+
+        </div> <!-- End of .background -->
+    </div> <!-- End of .main-container -->
+
+    <!-- JavaScript Files -->
+    <script src="hallway.js"></script>
     <script src="../common/room_style/pop-up.js"></script>
     <script src="../common/Claire/Claire.js"></script>
     <script src="../common/inventaire/inventaire.js"></script>  
+
 </body>
-<style>@import url("https://fonts.cdnfonts.com/css/marykate");</style>
+
+<style>
+    @import url("https://fonts.cdnfonts.com/css/marykate");
+</style>
+
 </html>
