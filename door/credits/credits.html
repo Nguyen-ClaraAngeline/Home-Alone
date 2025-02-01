@@ -70,6 +70,15 @@
 
     </div>
   </div>
+  <button id="end-button" onclick="window.location.href='../../home/home.html'">Back</button>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      setTimeout(function () {
+        document.getElementById("end-button").style.display = "block";
+      }, 30000); // Affiche le bouton après 30 secondes
+    });
+  </script>
 </body>
 
 </html>
