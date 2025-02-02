@@ -130,8 +130,6 @@ function getHintMethod(button) {
   const hintType = button.getAttribute('data-hint-type');
   const url = `/saveHint.js?hintType=${encodeURIComponent(hintType)}`;
 
-  console.log(hintType, button);
-
   // Use fetch to call the backend
   fetch(url)
     .then((response) => {
@@ -141,7 +139,7 @@ function getHintMethod(button) {
       return response.text();
     })
     .then((data) => {
-      console.log(`Hint saved: ${hintType}`);
+      alert(`Hint ${hintType} has been saved!`);
     })
     .catch((error) => {
       console.error('Error:', error);
