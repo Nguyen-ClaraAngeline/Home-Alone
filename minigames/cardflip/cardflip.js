@@ -10,7 +10,7 @@ let matchedPairs = 0;
 const totalPairs = cards.length / 2;
 
 let hintButton = document.getElementById('hint-button');
-// hintButton.style.visibility = 'hidden';
+hintButton.style.visibility = 'hidden';
 
 function flipCard() {
   if (lockBoard || this === firstCard) return;
