@@ -1,6 +1,6 @@
 const canvas = document.getElementById('myCanvas');
 const ctx = canvas.getContext('2d');
-const tileSize = 25;
+const tileSize = 19;
 let hintButton = document.getElementById('hint-button');
 hintButton.style.visibility = 'hidden';
 
