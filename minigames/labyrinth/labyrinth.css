@@ -21,9 +21,6 @@ body {
   height: 95vh;
 }
 
-canvas {
-  /* margin: 50px auto; */
-}
 .win {
   width: 100%;
   height: auto;
