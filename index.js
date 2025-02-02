@@ -7,6 +7,7 @@ const { renderCardflip } = require('./minigames/cardflip/cardflip.module');
 const staticDir = __dirname;
 
 const saveHint = require('./saveHint');
+const resetInventory = require('./resetInventory');
 
 // Handle Requests
 const traite_requete = function (req, res) {
@@ -15,6 +16,10 @@ const traite_requete = function (req, res) {
 
   if (req.url.startsWith('/saveHint.js')) {
     saveHint(req, res);
+  }
+
+  if (req.url.startsWith('/resetInventory.js')) {
+    resetInventory(res);
   }
 
   try {
@@ -53,7 +58,11 @@ const traite_requete = function (req, res) {
 
     if (req.url.startsWith('/saveHint')) {
       console.log(pathname);
-      saveHint(req,res);
+      saveHint(req, res);
+    }
+    if (req.url.startsWith('/resetInventory')) {
+      console.log(pathname);
+      resetInventory(res);
     }
   } catch (e) {
     console.error('Erreur : ', e.stack);

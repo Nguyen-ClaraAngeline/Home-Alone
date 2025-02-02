@@ -10,7 +10,7 @@ let matchedPairs = 0;
 const totalPairs = cards.length / 2;
 
 let hintButton = document.getElementById('hint-button');
-hintButton.style.visibility = 'hidden';
+// hintButton.style.visibility = 'hidden';
 
 function flipCard() {
   if (lockBoard || this === firstCard) return;
@@ -124,8 +124,7 @@ if (hintButton) {
 function getHintMethod(button) {
   const hintType = button.getAttribute('data-hint-type');
   const url = `/saveHint.js?hintType=${encodeURIComponent(hintType)}`;
-  window.console.log("Hint added");
-
+  window.console.log('Hint added');
 
   // Use fetch to call the backend
   fetch(url)

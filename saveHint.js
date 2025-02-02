@@ -44,48 +44,53 @@ function saveHint(req, res) {
         }
 
         const inventory = data ? JSON.parse(data) : [];
+        const hintExists = inventory.find((hint) => hint.name === hintType);
 
-        // Get the next ID and create a new entry
-        let nextId;
+        if (!hintExists) {
+          // Get the next ID and create a new entry
+          let nextId;
 
-        if (inventory.length > 0) {
-          nextId = inventory[inventory.length - 1].id + 1;
-        } else {
-          nextId = 1;
-        }
-
-        const newEntry = {
-          id: nextId,
-          name: theHint.name,
-          hint: theHint.hint,
-          createdDate: new Date().toISOString(),
-          image: theHint.image,
-        };
-
-        inventory.push(newEntry);
-
-        // Write the updated inventory back to the file
-        fs.writeFile(
-          './inventory/inventory.json',
-          JSON.stringify(inventory, null, 2),
-          (err) => {
-            if (err) {
-              if (!res.headersSent) {
-                res.writeHead(500, { 'Content-Type': 'text/plain' });
-                res.end('Error saving inventory');
-              }
-              return; // Stop further execution
-            }
-
-            // Respond with success
-            if (!res.headersSent) {
-              res.writeHead(200, { 'Content-Type': 'text/plain' });
-              res.end(
-                `Hint "${newEntry.name}" saved successfully with ID: ${newEntry.id}`
-              );
-            }
+          if (inventory.length > 0) {
+            nextId = inventory[inventory.length - 1].id + 1;
+          } else {
+            nextId = 1;
           }
-        );
+
+          const newEntry = {
+            id: nextId,
+            name: theHint.name,
+            hint: theHint.hint,
+            createdDate: new Date().toISOString(),
+            image: theHint.image,
+          };
+
+          inventory.push(newEntry);
+
+          // Write the updated inventory back to the file
+          fs.writeFile(
+            './inventory/inventory.json',
+            JSON.stringify(inventory, null, 2),
+            (err) => {
+              if (err) {
+                if (!res.headersSent) {
+                  res.writeHead(500, { 'Content-Type': 'text/plain' });
+                  res.end('Error saving inventory');
+                }
+                return; // Stop further execution
+              }
+
+              // Respond with success
+              if (!res.headersSent) {
+                res.writeHead(200, { 'Content-Type': 'text/plain' });
+                res.end(
+                  `Hint "${newEntry.name}" saved successfully with ID: ${newEntry.id}`
+                );
+              }
+            }
+          );
+        } else {
+          console.log('Hint already registered');
+        }
       });
     });
   } else {
