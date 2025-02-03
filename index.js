@@ -31,7 +31,8 @@ const traite_requete = function (req, res) {
       '.png': 'image/png',
       '.jpg': 'image/jpeg',
       '.html': 'text/html',
-      webp: 'image/webp',
+      'webp': 'image/webp',
+
     };
 
     const contentType = contentTypeMap[extname] || 'text/html';
