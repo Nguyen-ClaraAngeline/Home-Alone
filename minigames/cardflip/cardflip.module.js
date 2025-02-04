@@ -55,6 +55,7 @@ function renderCardflip() {
   const renderedHtml = nunjucks.render('cardflip.njk', {
     cards, //Array of cards
     backgroundImage: 'cardflip/assets/card_game_background.jpeg',
+    tutorImage: 'cardflip/assets/cardflip-tutor.jpg',
     // winMessage,
   });
 

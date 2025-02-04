@@ -4,6 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Card Game</title>
+    <link rel="stylesheet" type="text/css" href="../../common/room_style/pop-up-Style.css" />
+
     <link rel="stylesheet" href="cardflip/cardflip.css" />
     <style>
       @import url('https://fonts.cdnfonts.com/css/marykate');
@@ -41,8 +43,10 @@
     <div class="popup-container" id="popupContainer" style="display: none">
       <div class="popup">
         <h2>Gameplay Tutorial</h2>
-        <p>Match the images by clicking to make pairs.</p>
-        <button onclick="hidePopup()">Got it</button>
+        <img src="{{ tutorImage }}" alt="Tutorial" />
+        <p class="popup-text" >Match the images by clicking to make pairs.</p>
+        <div class="popup-footer"><button onclick="hidePopup()">Got it</button></div>
+        
       </div>
     </div>
 
