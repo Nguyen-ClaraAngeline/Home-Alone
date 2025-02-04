@@ -1,5 +1,6 @@
 if (!window.bgMusic) {
-    window.bgMusic = new Audio('testmusic.mp3'); 
+    window.bgMusic = new Audio('../resources/music-sound/testmusic.mp3'); 
+
     window.bgMusic.loop = true;
 
 

@@ -42,8 +42,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 clonedImage.style.left = predefinedPositions[positionIndex].left;
                 clonedImage.style.top = predefinedPositions[positionIndex].top;
             } else {
-                clonedImage.style.left = '51%';
-                clonedImage.style.top = '56%';
+                clonedImage.style.left = '49%';
+                clonedImage.style.top = '49%';
                 clonedImage.style.transform = 'translate(-50%, -50%)';
             }
 
@@ -79,7 +79,7 @@ function closePopup() {
 
 function completed() {
     const closeButton = document.querySelector('.closebuttongame');
-    if (pieceCount === 6) {
+    if (pieceCount === 5) {
         closeButton.setAttribute('onclick', 'togglePopup()');
     } else {
         closeButton.setAttribute('onclick', "window.location.href='../../hallway/hallway.html'");

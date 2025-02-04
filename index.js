@@ -32,6 +32,7 @@ const traite_requete = function (req, res) {
       '.jpg': 'image/jpeg',
       '.html': 'text/html',
       'webp': 'image/webp',
+      'mp3': 'audio/mpeg',
 
     };
 
