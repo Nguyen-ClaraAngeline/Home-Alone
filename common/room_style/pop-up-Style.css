@@ -1,0 +1,147 @@
+@import url('https://fonts.cdnfonts.com/css/marykate');
+
+/* * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'MaryKate', sans-serif;
+    font-weight: 750;
+    font-style: normal;
+}
+
+body {
+    background-image: url(./assets/background_puzzle.png);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background-size: cover;
+}
+
+h1 {
+    text-align: center;
+    font-size: 5em;
+    letter-spacing: 0.2em;
+    color: rgb(16, 15, 15);
+} */
+
+/* Buttons Section */
+.buttons {
+    position: absolute;
+    top: 40px;
+    right: 40px;
+    display: flex;
+    gap: 10px;
+    z-index: 100;
+}
+
+/* Button Styles */
+button {
+    font-size: 2em;
+    height: 50px;
+    width: 50px;
+    background-color: rgb(232, 195, 64);
+    border-radius: 100%;
+    margin-right: 20px;
+
+    cursor: pointer;
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.3s;
+}
+
+.info-button{
+    font-size: 2.4em;
+  }
+  
+
+button:hover {
+    color: red;
+}
+
+/* Link inside Button */
+button a {
+    text-decoration: none;
+    color: black;
+    font-size: 1.2em;
+}
+
+button a:hover {
+    color: red;
+}
+
+/* POP-UP Tutorial */
+.popup-container {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.popup {
+    width: 500px;
+    /* height: 500px; */
+    background: #2e2a24;
+    border: 2px solid #68396d;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+.popup h2 {
+    margin-bottom: 20px;
+    font-size: 2.3em;
+    color: #c3a5cd;
+}
+
+.popup img {
+    max-width: 75%;
+    max-height: 75%;
+    object-fit: contain;
+    border-radius: 5px;
+}
+
+.popup-text {
+    margin: 20px 0;
+    color: rgb(243, 227, 242);
+    font-size: 1.5em;
+
+}
+
+.popup-text span {
+    background-color: #aa85aa;
+    color: #e8d8e0;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.popup-footer {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.popup-footer button {
+    width: 20%;
+    height: 40px;
+    font-size: 1.5em;
+    color: #fff;
+    background-color: #69326e;
+    border-radius: 10px;
+}
+
+.popup-footer button:hover {
+    background-color: #a34a94;
+}
