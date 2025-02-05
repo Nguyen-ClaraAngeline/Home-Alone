@@ -51,3 +51,33 @@ document.getElementById('validate').addEventListener('click', function () {
         window.location.href = '../../door/end_screen/failure.html'; 
     }
 });
+
+
+// RESET 
+document.getElementById('reset').addEventListener('click', function () {
+
+    // clear placeholders
+    document.querySelectorAll('.placeholder').forEach(placeholder => {
+        placeholder.textContent = ''; 
+        placeholder.removeAttribute('data-answer');
+        placeholder.classList.remove('filled'); 
+    });
+
+    // restore tags inside original container
+    const tagContainer = document.getElementById('tag-container'); 
+    initialTags.forEach(tagText => {
+        const tag = document.createElement('div');
+        tag.classList.add('tag');
+        tag.textContent = tagText;
+        tagContainer.appendChild(tag);
+
+        tag.addEventListener('dragstart', function (event) {
+            event.dataTransfer.setData('text/plain', this.textContent);
+            this.style.opacity = '0.5';
+        });
+
+        tag.addEventListener('dragend', function () {
+            this.style.opacity = '1';
+        });
+    });
+});
