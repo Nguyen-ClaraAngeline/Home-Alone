@@ -3,16 +3,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hangman Game</title>
   <link rel="stylesheet" href="hangman.css">
+  <link rel="stylesheet" type="text/css" href="../../common/room_style/pop-up-Style.css">
+
 </head>
   <body>
 <!-- Header Button -->
 <div class="buttons">
+
+  <button class="hint-button" id="hint-button" data-hint-type="hangman">Hint</button>
   <button class="info-button" onclick="document.getElementById('popupContainer').style.display='flex'">?</button>
 
   <div class="popup-container" id="popupContainer">
       <div class="popup">
           <h2>Gameplay Tutorial</h2>
-          <img src="https://media.istockphoto.com/id/1196954772/vector/simple-illustration-of-hangman-game.jpg?s=612x612&w=0&k=20&c=Z_Sxdqu4i100u0qeSsVdX_M--VoXgPISK83gBJCf3LM=" alt="Tutorial" />
+          <img src="./assets/hangman-tutor.png" alt="Tutorial" />
           <div class="popup-text">
               <span>Input</span> individual letters and tap <span>Enter</span> to find the hidden word
           </div>
@@ -21,9 +25,9 @@
           </div>
       </div>
   </div>
-  <button class="close-button" onclick="window.location.href='../../bedroom/bedroom.html'">✖</button>
+  <button class="close-button" onclick="window.location.href='../../bedroom/bedroom.html'">X</button>
+  
   <button id="new-word-button" class="new-word-button">↻</button>
-  <button class="hint-button" id="hint-button" data-hint-type="hangman">Hint</button>
   
 </div>
   
@@ -50,7 +54,7 @@
         <div class="part" id="left-foot"></div>
         <div class="part" id="right-foot"></div>
         </div>
-
+      </div>
   <script src="hangman.js">
   </script> 
   <script src="../../test/music.js"></script>
