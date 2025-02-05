@@ -26,6 +26,10 @@ h1 {
     color: rgb(16, 15, 15);
 } */
 
+* {
+    font-family: 'MaryKate', sans-serif;
+}
+
 /* Buttons Section */
 .buttons {
     position: absolute;
@@ -41,12 +45,10 @@ button {
     font-size: 2em;
     height: 50px;
     width: 50px;
-    background-color: rgb(232, 195, 64);
     border-radius: 100%;
     margin-right: 20px;
 
     cursor: pointer;
-    border: none;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -55,10 +57,10 @@ button {
 
 .info-button{
     font-size: 2.4em;
+    cursor: pointer;
   }
-  
 
-button:hover {
+.action-button:hover {
     color: red;
 }
 
@@ -103,6 +105,7 @@ button a:hover {
     margin-bottom: 20px;
     font-size: 2.3em;
     color: #c3a5cd;
+    letter-spacing: 1.2px;
 }
 
 .popup img {
@@ -116,7 +119,7 @@ button a:hover {
     margin: 20px 0;
     color: rgb(243, 227, 242);
     font-size: 1.5em;
-
+    letter-spacing: 1.2px;
 }
 
 .popup-text span {
