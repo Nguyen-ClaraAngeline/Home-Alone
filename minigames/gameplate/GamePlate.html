@@ -1,34 +1,39 @@
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jeu 5x5</title>
-    <link rel="stylesheet" href="gameplate.css">
-</head>
-<body>
-    <header>    
-        <div class="topnavbar">
-        <button class="hint-button" id="hint-button" data-hint-type="gameplate">Hint</button>
-        <button onclick="window.location.href='../../bedroom/bedroom.html'">x</button>
-          <button class="action-button" onclick="showPopup()">?</button>
 
-          
-        </div>
-    
-        <div class="popup-container" id="popupContainer" style="display: none">
-          <div class="popup">
-            <h2>Gameplay Tutorial</h2>
-            <p>Match the images by clicking to make pairs.</p>
-            <button onclick="hidePopup()">Got it</button>
-          </div>
-        </div>
-        </div>
-    </header>
-    <div id="jeu-container">
-        <div id="plateau"></div>
-        <p id="message"></p>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jeu 5x5</title>
+  <link rel="stylesheet" href="gameplate.css">
+  <link rel="stylesheet" type="text/css" href="../../common/room_style/pop-up-Style.css"/>
+
+</head>
+
+<body>
+  <header>
+    <div class="topnavbar">
+      <button class="hint-button" id="hint-button" data-hint-type="gameplate">Hint</button>
+      <button onclick="showPopup()">?</button>
+      <button onclick="window.location.href='../../bedroom/bedroom.html'">X</button>
+
     </div>
-    <script src="gameplate.js"></script>
-    <script src="../../test/music.js"></script>
+
+    <div class="popup-container" id="popupContainer" style="display: none">
+      <div class="popup">
+        <h2>Gameplay Tutorial</h2>
+        <img src="./assets/gameplate-tutor.jpeg" alt="Tutorial" />
+        <p class="popup-text">Use the <span>Arrows</span> to move the heart towards the locked box, and avoid the knife!</p>
+        <div class="popup-footer"><button onclick="hidePopup()">Got it</button></div>
+      </div>
+    </div>
+    </div>
+  </header>
+  <div id="jeu-container">
+    <div id="plateau"></div>
+    <p id="message"></p>
+  </div>
+  <script src="gameplate.js"></script>
+  <script src="../../test/music.js"></script>
 </body>
+
 </html>
