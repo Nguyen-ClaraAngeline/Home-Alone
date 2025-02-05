@@ -1,6 +1,6 @@
 "use strict";
 
-const PUZZLE_SIZE = 2;
+const PUZZLE_SIZE = 4;
 
 let img;
 let pieces;
