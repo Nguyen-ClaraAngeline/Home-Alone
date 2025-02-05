@@ -93,6 +93,10 @@ button {
   border-radius: 100%;
 }
 
+button a:hover {
+  color: red;
+}
+
 .buttons {
   display: flex;
   flex-direction: row-reverse;
