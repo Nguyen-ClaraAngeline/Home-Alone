@@ -33,6 +33,14 @@ h1 {
   margin-top: 1em; /* Add spacing from the title */
 }
 
+button {
+    background-color: rgb(232, 195, 64);
+}
+
+button:hover {
+    color: red;
+}
+
 /* CANVA Puzzle*/
 
 #canvas {
