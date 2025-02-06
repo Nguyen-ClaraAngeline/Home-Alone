@@ -1,3 +1,8 @@
+@font-face {
+    font-family: Sinister_Sunday;
+    src: url('assets/Sinister_Sunday.otf');
+}
+
 body {
     font-family: 'MaryKate', sans-serif;
     background: black;
@@ -12,11 +17,88 @@ body {
     text-align: center;
 }
 
+#bg-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: contain;
+    z-index: -1;
+}
+
+
 .story-text {
     opacity: 1;
     transition: opacity 1s ease-in-out;
+    color: rgba(255, 255, 255, 0.931);
+    text-shadow: -1px 0 black, 0 1px black, 2px 0 black, 0 -2px black;
+
+}
+
+.title {
     font-size: 500%;
 }
+
+.debut-1 {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    font-size: 4vw;
+    padding: 10px 20px;
+    max-width: 80%;
+    white-space: nowrap;
+}
+
+.debut-2 {
+    position: absolute;
+    top: 30px;
+    left: 40%;
+    transform: translateX(-50%);
+    text-align: left;
+    font-size: 3.8vw;
+    padding: 10px 20px;
+    max-width: 50%;
+}
+
+.debut-3 {
+    position: absolute;
+    top: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    font-size: 3.8vw;
+    padding: 10px 20px;
+    max-width: 100%;
+}
+
+.warning {
+    position: absolute;
+    font-family: Sinister_Sunday;
+    color: red;
+    font-size: 2.3vw;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    animation: fadeIn 1s ease-in-out forwards;
+    animation-delay: 5s;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    to {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
 
 .hidden {
     opacity: 0;
@@ -42,5 +124,6 @@ body {
 .hidden {
     opacity: 0;
     visibility: hidden;
-    transition: opacity 1s ease-in-out; /* Ensures smooth fade transition */
+    transition: opacity 1s ease-in-out;
+    /* Ensures smooth fade transition */
 }
