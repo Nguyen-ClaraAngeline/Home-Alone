@@ -1,9 +1,8 @@
 @import url("https://fonts.cdnfonts.com/css/marykate");
-@import url("/home-alone/resources/gallery/Sinister_Sunday.otf");
 
 @font-face {
     font-family: Sinister_Sunday;
-    src: url(/home-alone/resources/gallery/Sinister_Sunday.otf);
+    src: url('assets/sinister_sunday/Sinister_Sunday.otf');
 }
 
 * {
@@ -13,7 +12,7 @@
 }
 
 body {
-    font-family: 'MaryKate', sans-serif;
+    font-family: Sinister_Sunday;
     text-align: center;
     padding: 20px;
     margin: 0;
@@ -23,6 +22,7 @@ body {
     justify-content: center;
     position: relative;
     min-height: 100vh;
+
     background-image: url('./assets/door_background.png');
     background-repeat: no-repeat;
     background-position: center;
@@ -43,17 +43,21 @@ body {
 }
 
 .phrase {
-    margin: 20px;
     font-size: 1.5em;
+    letter-spacing: 4px;
+    margin: 20px;
+    line-height: 1.5;
+
     color: white;
 }
 
 .tags {
-    font-size: 30px;
+    font-size: 1.1em;
+    letter-spacing: 1.8px;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    margin: 20px;
+    margin-bottom: 20px;
     color: #dd1a1a;
     font-family: Sinister_Sunday;
 }
@@ -67,9 +71,9 @@ body {
 
 .placeholder {
     font-family: Sinister_Sunday;
-    font-size: 30px;
+    font-size: 42px;
     padding: 10px 15px;
-    min-width: 100px;
+    min-width: 160px;
     display: inline-block;
     color: #dd1a1a;
     font-weight: bold;
@@ -79,6 +83,8 @@ body {
 .placeholder::before {
     content: "_ _ _ _";
     /* Affiche les underscores */
+    font-size: 30px;
+
     position: absolute;
     color: #dd1a1a;
     left: 0;
@@ -88,6 +94,7 @@ body {
 
 .placeholder.filled::before {
     content: " ";
+
     /* Retire les underscores une fois rempli */
 }
 
@@ -157,8 +164,9 @@ body {
     font-family: Sinister_Sunday;
     background: black;
 
-    padding-top: 15px ;
-    font-size: 20px;
+    /* padding-top: 15px ; */
+    letter-spacing: 3px;
+    font-size: 0.7em;
     font-weight: bold;
     
     cursor: pointer;
@@ -168,16 +176,6 @@ body {
     border: none;
 }
 
-/* 
-.reset-button {
-    background: black;
-    color: rgba(255, 255, 255, 0.529);
-    cursor: pointer;
-    border: none;
-    font-family: Sinister_Sunday;
-    font-size: 25px;
-    font-weight: bold;
-} */
 
 .reset-button:hover{
     color: #60f360;

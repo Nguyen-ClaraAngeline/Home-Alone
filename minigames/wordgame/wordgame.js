@@ -52,25 +52,32 @@ document.getElementById('validate').addEventListener('click', function () {
     }
 });
 
+function resetGame() {
+    const tagContainer = document.querySelector('.tags');
 
-// RESET 
-document.getElementById('reset').addEventListener('click', function () {
+    //restore tags
+    const originalTags = ["Brother", "Beloved", "Disease", "Pain", "Died", "Wedding", "Birthday", "Mistake", "Parents"];
 
-    // clear placeholders
-    document.querySelectorAll('.placeholder').forEach(placeholder => {
-        placeholder.textContent = ''; 
-        placeholder.removeAttribute('data-answer');
-        placeholder.classList.remove('filled'); 
-    });
+    //empty existing tags
+    tagContainer.innerHTML = '';
 
-    // restore tags inside original container
-    const tagContainer = document.getElementById('tag-container'); 
-    initialTags.forEach(tagText => {
+    //rebuild tag list
+    originalTags.forEach(tagText => {
         const tag = document.createElement('div');
         tag.classList.add('tag');
         tag.textContent = tagText;
+        tag.setAttribute('draggable', 'true');
         tagContainer.appendChild(tag);
-
+    });
+    //clear placeholders
+    document.querySelectorAll('.placeholder').forEach(placeholder => {
+        placeholder.textContent = ''; 
+        placeholder.removeAttribute('data-answer');
+        placeholder.classList.remove('filled');
+        placeholder.style.borderColor = '#6cb0e4'; 
+    });
+    //reset drag drop
+    document.querySelectorAll('.tag').forEach(tag => {
         tag.addEventListener('dragstart', function (event) {
             event.dataTransfer.setData('text/plain', this.textContent);
             this.style.opacity = '0.5';
@@ -80,4 +87,10 @@ document.getElementById('reset').addEventListener('click', function () {
             this.style.opacity = '1';
         });
     });
-});
+
+}
+
+//attach resetGame to button reset
+document.getElementById('reset').addEventListener('click', resetGame);
+
+
